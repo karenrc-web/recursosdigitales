@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía Removals</title>
+<meta name="claude:search" content="Guía didáctica interactiva para aprender el área de Removals (defensa contra la deportación): proceso en corte migratoria, alivios como el 42B y VAWA Cancellation, y preparación de la audiencia final. Tiene menú lateral, barra de progreso, módulos expandibles, buscador, actividades con retroalimentación, casos prácticos, evaluación final con calificación automática y una sección de consulta rápida. Similar a un curso de autoaprendizaje o manual de capacitación corporativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: manual de capacitación de un despacho, sobrio y claro
+   IDEA un expediente de caso con pestañas: cada módulo es una carpeta que se abre
+   PICTURE la ruta de aprendizaje como recorrido del caso, del NTA a la Individual
+   COLOUR blanco, tinta negra, cobalto; seis colores de función para tarjetas
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT menú lateral fijo + columna de lectura; en teléfono, menú desplegable */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0f17);--panel:light-dark(#f5f7fb,#141a26);--ink:light-dark(#10131a,#e8ebf2);--mut:light-dark(#545c6b,#a3abbb);--line:light-dark(#dfe3ea,#283044);--pri:light-dark(#1240e0,#7d96ff);--priT:light-dark(#eef2ff,#17214a);
+--con:light-dark(#1240e0,#8aa2ff);--conT:light-dark(#eef2ff,#141d42);--ej:light-dark(#0d7347,#5fd19b);--ejT:light-dark(#e8f6ee,#0f2a1f);--warn:light-dark(#b8222a,#ff8a8f);--warnT:light-dark(#fdeced,#3a1517);--ok:light-dark(#0a6c7d,#5fcfe0);--okT:light-dark(#e5f5f8,#0d2a31);--act:light-dark(#6232cc,#b79bff);--actT:light-dark(#f2edfd,#231a3e);--key:light-dark(#8a5d00,#f3c85c);--keyT:light-dark(#fff5d9,#33290d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.2vw,34px)}h3{font-size:21px;margin-top:1.6em}h4{font-size:17px;margin:1.2em 0 .4em}
+p{margin:0 0 .9em}ul,ol{margin:0 0 1em;padding-left:1.3em}li{margin:.25em 0}
+a{color:var(--pri)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(16px,2vw)}
+.top .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;white-space:nowrap}
+.menu{display:none;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer}
+.srch{position:relative;flex:1;max-width:420px;margin-left:auto}
+.srch input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px}
+#res{position:absolute;top:48px;left:0;right:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.12);max-height:60vh;overflow:auto;display:none}
+#res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;cursor:pointer}
+#res button:hover,#res button:focus{background:var(--priT)}
+#res small{display:block;color:var(--mut)}
+.prog{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px}
+.bar{width:120px;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.pbtn{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr)}
+#side{position:sticky;top:65px;height:calc(100vh - 65px);overflow:auto;border-right:1px solid var(--line);padding:18px 14px;background:var(--panel)}
+#side h4{font-size:13px;color:var(--mut);margin:1.1em 0 .3em;font-family:Inter,sans-serif;font-weight:600}
+#side a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px}
+#side a:hover{background:var(--priT)}
+#side a .ck{color:var(--ej);font-weight:700}
+main{padding:0 max(16px,4vw) 80px;max-width:980px}
+section{padding:40px 0 8px;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.menu{display:block}#side{position:fixed;top:65px;left:0;bottom:0;width:min(300px,86vw);height:auto;z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 24px rgb(0 0 0/.15)}body.nav #side{transform:none}.prog .bar{width:70px}}
+@media(max-width:600px){html{scroll-padding-top:132px}.top{flex-wrap:wrap}.srch{order:5;max-width:none;flex-basis:100%}.top .brand{font-size:15px}.pbtn span{display:none}}
+</style>
+
+<header class="top">
+  <button class="menu" data-op="menu" aria-label="Abrir menú">☰</button>
+  <span class="brand">Guía Removals</span>
+  <div class="srch"><input id="q" type="search" placeholder="Buscar un concepto (ej. hardship, NTA, Webex)" aria-label="Buscar en la guía" autocomplete="off"><div id="res" role="listbox"></div></div>
+  <div class="prog" title="Progreso de la guía"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 %</b></div>
+  <button class="pbtn" data-op="print" aria-label="Versión para imprimir">⎙ <span>Imprimir</span></button>
+</header>
+
+<div class="wrap">
+<nav id="side" aria-label="Índice de la guía">
+  <h4>Inicio</h4>
+  <a href="#portada">Portada</a>
+  <a href="#intro">Introducción y objetivos</a>
+  <a href="#ruta">Ruta de aprendizaje</a>
+  <a href="#activacion">¿Qué sabe usted? <span class="ck" data-ck="act0"></span></a>
+  <h4>Nivel 1 · Fundamentos</h4>
+  <a href="#m1">1. El proceso en corte <span class="ck" data-ck="m1"></span></a>
+  <a href="#m2">2. Master, motions y plazos <span class="ck" data-ck="m2"></span></a>
+  <h4>Nivel 2 · Alivios y operación</h4>
+  <a href="#m3">3. Alivios y el 42B <span class="ck" data-ck="m3"></span></a>
+  <a href="#m4">4. Otros alivios <span class="ck" data-ck="m4"></span></a>
+  <a href="#m5">5. Cliente y flujo interno <span class="ck" data-ck="m5"></span></a>
+  <h4>Nivel 3 · La audiencia final</h4>
+  <a href="#m6">6. Preparar la Individual <span class="ck" data-ck="m6"></span></a>
+  <a href="#m7">7. Hardship y evidencia <span class="ck" data-ck="m7"></span></a>
+  <a href="#m8">8. Forma 42B, paquete e IA <span class="ck" data-ck="m8"></span></a>
+  <h4>Práctica y cierre</h4>
+  <a href="#casos">Casos prácticos <span class="ck" data-ck="casos"></span></a>
+  <a href="#errores">Errores y buenas prácticas</a>
+  <a href="#evaluacion">Evaluación final <span class="ck" data-ck="exam"></span></a>
+  <a href="#consulta">Consulta rápida</a>
+  <a href="#validacion">Pendientes de validación</a>
+  <p style="margin-top:20px"><button class="pbtn" data-op="resetall" style="width:100%">Reiniciar todo mi progreso</button></p>
+</nav>
+
+<main>
+
+<style>
+.cover{padding:48px 0 32px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.cover h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em}
+.cover .sub{font-size:19px;color:var(--mut);max-width:38ch}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.meta div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.meta small{display:block;color:var(--mut);font-size:13px}
+.meta b{font-family:"Space Grotesk",sans-serif}
+.file{position:relative;aspect-ratio:4/3;max-width:420px;justify-self:end;width:100%}
+.file svg{width:100%;height:100%}
+@media(max-width:760px){.cover{grid-template-columns:minmax(0,1fr)}.file{justify-self:start;max-width:340px}}
+</style>
+<section id="portada" class="cover" data-s="Portada">
+  <div>
+    <h1>Defensa contra la deportación: del NTA a la Individual Hearing</h1>
+    <p class="sub">Guía de estudio y consulta para el área de Removals, basada en el Training de los días 19 y 20 de noviembre de 2026.</p>
+    <div class="meta">
+      <div><small>Área</small><b>Removals</b></div>
+      <div><small>Nivel</small><b>Inicial a intermedio</b></div>
+      <div><small>Tiempo estimado</small><b>5 a 6 horas</b></div>
+      <div><small>Estructura</small><b>8 módulos, 3 casos, evaluación</b></div>
+    </div>
+  </div>
+  <div class="file" aria-hidden="true">
+    <svg viewBox="0 0 420 315">
+      <rect x="40" y="38" width="340" height="250" rx="12" fill="var(--priT)"/>
+      <path d="M40 60a12 12 0 0 1 12-12h110l18 22h188a12 12 0 0 1 12 12v196a12 12 0 0 1-12 12H52a12 12 0 0 1-12-12z" fill="var(--pri)"/>
+      <rect x="64" y="96" width="292" height="170" rx="8" fill="var(--bg)"/>
+      <g font-family="Space Grotesk,sans-serif" font-size="15" fill="var(--ink)">
+        <circle cx="92" cy="128" r="9" fill="var(--pri)"/><text x="112" y="133">NTA o arresto</text>
+        <circle cx="92" cy="166" r="9" fill="var(--pri)" opacity=".7"/><text x="112" y="171">Master Hearing y motions</text>
+        <circle cx="92" cy="204" r="9" fill="var(--key)"/><text x="112" y="209" font-weight="700">Relief (aquí entra el equipo)</text>
+        <circle cx="92" cy="242" r="9" fill="var(--ink)"/><text x="112" y="247">Individual Hearing</text>
+      </g>
+      <path d="M92 137v20M92 175v20M92 213v20" stroke="var(--line)" stroke-width="3"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+.card{border-radius:12px;padding:16px 18px;margin:16px 0;border:1px solid transparent}
+.card .lab{font-size:13px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.card .lab::before{content:"";width:9px;height:9px;border-radius:2px;background:currentColor}
+.card>:last-child{margin-bottom:0}
+.con{background:var(--conT)}.con .lab{color:var(--con)}
+.ej{background:var(--ejT)}.ej .lab{color:var(--ej)}
+.warn{background:var(--warnT)}.warn .lab{color:var(--warn)}
+.ok{background:var(--okT)}.ok .lab{color:var(--ok)}
+.act{background:var(--actT)}.act .lab{color:var(--act)}
+.key{background:var(--keyT)}.key .lab{color:var(--key)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.legend span{font-size:14px;padding:4px 10px;border-radius:20px}
+.obj{counter-reset:o;list-style:none;padding:0}
+.obj li{counter-increment:o;padding:8px 0 8px 40px;position:relative;border-bottom:1px solid var(--line)}
+.obj li::before{content:counter(o);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--priT);color:var(--pri);font-weight:700;display:grid;place-items:center;font-size:14px}
+.tbl{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;color:var(--mut);font-size:13px}}
+</style>
+<section id="intro" data-s="Introducción y objetivos">
+  <h2>Introducción</h2>
+  <p><b>Qué aprenderá.</b> Cómo avanza un caso de deportación en la corte migratoria, qué alivios (formas de defensa) utiliza la firma, cómo se reúne la evidencia y cómo se prepara al cliente para la audiencia en la que el juez decide su caso.</p>
+  <p><b>Por qué es importante.</b> Hoy solo dos personas del área saben preparar los paquetes de relief de principio a fin. Esta guía busca que usted pueda hacerlo con criterio, para que el área deje de depender de unas pocas personas.</p>
+  <p><b>Cómo lo usará en su trabajo.</b> Al hablar con clientes, al pedir y revisar evidencia, al revisar la forma 42B, al vigilar plazos y al preparar interrogatorios con el abogado.</p>
+  <div class="card warn"><p class="lab">Consecuencias de una aplicación incorrecta</p><p>Un plazo vencido, un error en una fecha o un cliente que no se presenta a la corte pueden terminar en una <b>orden de deportación</b>. Ya ha ocurrido en la firma. Un consejo legal dado por quien no es abogado expone a la firma.</p></div>
+  <h4>Cómo leer las tarjetas de color</h4>
+  <div class="legend"><span class="con">Concepto</span><span class="ej">Ejemplo práctico</span><span class="warn">Advertencia</span><span class="ok">Buena práctica</span><span class="act">Actividad</span><span class="key">Indispensable</span></div>
+  <h2 style="margin-top:28px">Objetivos de aprendizaje</h2>
+  <p>Al terminar esta guía, usted podrá:</p>
+  <ol class="obj">
+    <li><b>Ordenar</b> las etapas de un caso en corte, desde el NTA o el arresto hasta la Individual Hearing.</li>
+    <li><b>Identificar</b> los dos plazos de una Scheduling Order y explicar qué ocurre si se incumplen.</li>
+    <li><b>Diferenciar</b> el 42B, la VAWA Cancellation, el asilo, CAT y la salida voluntaria según sus requisitos.</li>
+    <li><b>Evaluar</b> si un caso tiene un hardship fuerte y qué evidencia lo sostiene.</li>
+    <li><b>Responder</b> preguntas de clientes dando información sin dar consejo legal.</li>
+    <li><b>Estructurar</b> el interrogatorio directo y anticipar el contrainterrogatorio de ICE.</li>
+    <li><b>Detectar</b> errores en una forma 42B antes de que se presente.</li>
+    <li><b>Aplicar</b> la inteligencia artificial como apoyo, verificando los datos y con aprobación del abogado.</li>
+  </ol>
+</section>
+
+<style>
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stop{border:1px solid var(--line);border-radius:12px;padding:12px;position:relative;background:var(--bg);text-decoration:none;color:var(--ink)}
+.stop small{display:block;color:var(--mut);font-size:13px}
+.stop b{font-family:"Space Grotesk",sans-serif;display:block;margin:2px 0}
+.stop.done{border-color:var(--ej);background:var(--ejT)}
+.stop.chk{border-style:dashed;border-color:var(--key)}
+.stop.fin{background:var(--priT);border-color:var(--pri)}
+.stop .st{font-size:13px;font-weight:600}
+.lvl{font-size:14px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+#logros{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.badge{border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;color:var(--mut)}
+.badge.on{border-color:var(--key);background:var(--keyT);color:var(--ink);font-weight:600}
+</style>
+<section id="ruta" data-s="Ruta de aprendizaje">
+  <h2>Ruta de aprendizaje</h2>
+  <p>Avance de arriba abajo. Cada módulo termina con una actividad; los puntos de control (borde punteado) le indican cuándo detenerse a comprobar lo aprendido antes de subir de nivel.</p>
+  <div id="routeBox"></div>
+  <h4>Logros</h4>
+  <p style="color:var(--mut);font-size:15px">Se obtienen al resolver sin errores la actividad de cada módulo, al completar cada nivel y al aprobar la evaluación final.</p>
+  <div id="logros"></div>
+</section>
+
+<style>
+.activity{border:1px solid var(--act);border-radius:12px;padding:16px 18px;margin:16px 0;background:var(--actT)}
+.activity .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.activity .head b{color:var(--act);font-family:"Space Grotesk",sans-serif}
+.activity .ins{color:var(--ink)}
+fieldset.q{border:0;border-top:1px solid color-mix(in srgb,var(--act) 25%,transparent);margin:0;padding:12px 0}
+fieldset.q legend{font-weight:600;padding:0;margin-bottom:6px;float:left;width:100%}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px;clear:both}
+.opt:hover{background:color-mix(in srgb,var(--act) 10%,transparent)}
+.opt input{margin-top:5px;width:18px;height:18px;flex:none}
+.opt.right{background:var(--ejT);outline:1px solid var(--ej)}
+.opt.wrong{background:var(--warnT);outline:1px solid var(--warn)}
+.fb{padding:10px 12px;border-radius:8px;margin-top:8px;font-size:15px;clear:both}
+.fb.good{background:var(--ejT);border-left:4px solid var(--ej)}
+.fb.bad{background:var(--warnT);border-left:4px solid var(--warn)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;align-items:center;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--act) 25%,transparent)}
+.row select{min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;width:100%}
+.row.right{background:var(--ejT)}.row.wrong{background:var(--warnT)}
+.ord{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);background:var(--bg);border-radius:8px;margin:6px 0}
+.ord .n{width:28px;height:28px;border-radius:50%;background:var(--actT);color:var(--act);display:grid;place-items:center;font-weight:700;flex:none}
+.ord span{flex:1}
+.ord button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer}
+.ord.right{border-color:var(--ej);background:var(--ejT)}.ord.wrong{border-color:var(--warn);background:var(--warnT)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.b1{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--act);color:#fff;font-weight:600;cursor:pointer}
+.b2{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.score{font-weight:700;margin-top:10px}
+.msg{color:var(--warn);font-weight:600;margin-top:8px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="activacion" data-s="¿Qué sabe usted? Activación de conocimientos previos">
+  <h2>¿Qué sabe usted del tema?</h2>
+  <p>Antes de empezar, responda estas cinco afirmaciones con lo que usted sabe hoy. No importa si se equivoca: el objetivo es que identifique qué ideas trae y cuáles cambiarán durante la guía. La retroalimentación le dirá en qué módulo se explica cada punto.</p>
+  <div class="activity" data-act="act0"></div>
+</section>
+
+<style>
+details.mod{border-bottom:1px solid var(--line)}
+details.mod>summary{list-style:none;cursor:pointer;padding:28px 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+details.mod>summary::-webkit-details-marker{display:none}
+.mnum{width:52px;height:52px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif}
+details.mod[open] .mnum{background:var(--ink);color:var(--bg)}
+.msum h2{margin:0;font-size:clamp(22px,2.6vw,28px)}
+.msum small{color:var(--mut);font-size:14px}
+.chev{font-size:22px;color:var(--mut);transition:transform .2s}
+details.mod[open] .chev{transform:rotate(90deg)}
+.mbody{padding-bottom:28px}
+.flow{display:grid;gap:0;margin:18px 0;max-width:560px}
+.fs{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.fs b{font-family:"Space Grotesk",sans-serif}
+.fs small{display:block;color:var(--mut)}
+.fs.hl{border:2px solid var(--key);background:var(--keyT)}
+.fa{height:22px;width:2px;background:var(--line);margin-left:24px;position:relative}
+.fa::after{content:"";position:absolute;bottom:-2px;left:-5px;border:6px solid transparent;border-top-color:var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.two>div{border:1px solid var(--line);border-radius:12px;padding:14px}
+.tree{display:grid;gap:8px;margin:16px 0}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:6px}
+.tq{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.ta{text-align:center;color:var(--mut);font-size:13px}
+.ta::after{content:"→";display:block;font-size:18px;color:var(--ink)}
+.to{border-radius:10px;padding:10px 12px;background:var(--panel)}
+.to.hl{background:var(--priT);border:2px solid var(--pri)}
+.tno{margin-left:20px;color:var(--mut);font-size:13px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.three>div{border-top:4px solid var(--pri);background:var(--panel);border-radius:8px;padding:12px}
+.three>div:nth-child(2){border-top-color:var(--warn)}.three>div:nth-child(3){border-top-color:var(--ej)}
+.donebtn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ej);background:var(--bg);color:var(--ej);font-weight:600;cursor:pointer;margin-top:14px}
+.donebtn.on{background:var(--ej);color:#fff}
+.term b{font-family:"Space Grotesk",sans-serif}
+@media(max-width:700px){.two,.three{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:minmax(0,1fr)}.ta::after{content:"↓"}}
+</style>
+<section id="modulos" style="padding-top:28px">
+  <h2>Módulos de aprendizaje</h2>
+  <p>Cada módulo se abre con un clic. Incluye: objetivo, conceptos, desarrollo, ejemplo, recurso visual, aplicación en su trabajo, errores frecuentes, actividad con retroalimentación y síntesis. Al terminar, marque el módulo como estudiado para avanzar en su progreso.</p>
+
+<!-- MÓDULO 1 -->
+<details class="mod" id="m1" data-s="Módulo 1. El proceso en corte migratoria">
+<summary><span class="mnum">1</span><span class="msum"><small>Nivel 1 · 30 min</small><h2>El proceso en corte migratoria</h2></span><span class="chev">›</span></summary>
+<div class="mbody">
+  <div class="card key"><p class="lab">Objetivo del módulo</p><p>Al terminar, usted podrá ordenar las etapas de un caso de deportación e identificar en qué momentos interviene el equipo de paralegales.</p></div>
+  <p>Piense en el caso como un juicio con dos audiencias importantes: una para organizar el proceso y otra para decidirlo. Entre ambas, los abogados buscan ganar tiempo y el equipo prepara la defensa del cliente.</p>
+  <h3>Conceptos fundamentales</h3>
+  <div class="card con term"><p class="lab">Concepto</p><p><b>NTA (Notice to Appear).</b> Es la notificación que inicia el proceso de deportación de un cliente que está en libertad. <i>Ejemplo:</i> un cliente recibe por correo un NTA con la cita a su primera audiencia. <i>Cuándo se usa:</i> marca el inicio formal del caso.</p></div>
+  <div class="card con term"><p class="lab">Concepto</p><p><b>Master Hearing.</b> Audiencia de procedimiento: se identifica a las partes y se tratan motions y temas del proceso. <b>No se decide el caso.</b> Puede haber varias.</p><p><b>Individual Hearing.</b> Audiencia de fondo: el juez escucha testigos, evalúa la evidencia y decide si deporta. Para clientes mexicanos se puede comparar con la audiencia constitucional de un amparo.</p></div>
+  <h3>Desarrollo</h3>
+  <h4>Dos tipos de cliente</h4>
+  <div class="tbl"><table class="stack"><thead><tr><th>Tipo de cliente</th><th>Cómo empieza el proceso</th><th>Ritmo mencionado en el training</th></tr></thead><tbody>
+  <tr><td data-l="Tipo">Detenido</td><td data-l="Inicio">Con el arresto</td><td data-l="Ritmo">Muy rápido: Individual en unos 20 días a un mes</td></tr>
+  <tr><td data-l="Tipo">En libertad</td><td data-l="Inicio">Con el NTA</td><td data-l="Ritmo">Unos 2 meses en cortes recientes; hasta 2 o 3 años con estrategias de postergación</td></tr></tbody></table></div>
+  <p>Con la administración actual, casi cualquier contacto con la autoridad puede terminar en arresto o NTA (por ejemplo, una multa de tránsito en la que la policía avisa a ICE). Un error de la firma en un paquete para USCIS también puede provocar un NTA.</p>
+  <h4>Recurso visual: el recorrido del caso</h4>
+  <div class="flow" role="list" aria-label="Etapas del proceso">
+    <div class="fs" role="listitem"><b>1. Arresto o NTA</b><small>Inicia el caso</small></div><div class="fa"></div>
+    <div class="fs" role="listitem"><b>2. Master Hearing</b><small>Procedimiento; no se decide el caso</small></div><div class="fa"></div>
+    <div class="fs" role="listitem"><b>3. Motions</b><small>Para ganar tiempo; pueden generar más Masters</small></div><div class="fa"></div>
+    <div class="fs" role="listitem"><b>4. Scheduling Order</b><small>Fija el plazo del relief y de la evidencia</small></div><div class="fa"></div>
+    <div class="fs hl" role="listitem"><b>5. Presentación del relief</b><small>Aquí entra a trabajar el equipo</small></div><div class="fa"></div>
+    <div class="fs" role="listitem"><b>6. El juez fija la Individual</b><small>Suele quedar una ventana para agregar evidencia</small></div><div class="fa"></div>
+    <div class="fs" role="listitem"><b>7. Individual Hearing</b><small>El juez decide; antes, el equipo prepara testigos y cliente</small></div>
+  </div>
+  <h4>La estrategia de fondo: ganar tiempo</h4>
+  <p>Los abogados buscan postergar la Individual lo más posible, porque así aumenta la probabilidad de que se apruebe otro trámite del cliente (por ejemplo, una VAWA) o de que cambie el contexto y se pueda negociar con el fiscal cerrar o desestimar el caso.</p>
+  <div class="card warn"><p class="lab">Advertencia</p><p>Ganar tiempo <b>no</b> justifica un paquete débil. Cada caso se prepara como si se fuera a ganar.</p></div>
+  <div class="card ej"><p class="lab">Ejemplo práctico (ficticio, con fines educativos)</p><p>Un cliente en libertad recibe su NTA en marzo. Su abogado presenta un Change of Venue y una motion para pedir tiempo: se programan dos Masters más. En octubre llega la Scheduling Order con 60 días para el relief. El equipo arma el paquete y, al presentarlo, el juez fija la Individual para el año siguiente.</p></div>
+  <div class="card ok"><p class="lab">Aplicación en su trabajo</p><p>Cuando un cliente tenga miedo de su primera audiencia, explíquele que la Master es de procedimiento y que el caso se decide en la Individual. Esta información le da tranquilidad y lo ayuda a presentarse.</p></div>
+  <div class="card warn"><p class="lab">Errores frecuentes</p><ul><li>Decir al cliente que “en la Master se decide todo”.</li><li>Pensar que, porque la estrategia es ganar tiempo, no importa la calidad del paquete.</li></ul></div>
+  <div class="activity" data-act="m1"></div>
+  <div class="card key"><p class="lab">Síntesis</p><p>Mínimo dos audiencias: Master (procedimiento) e Individual (decisión). El equipo entra con el relief y vuelve antes de la Individual. La estrategia es ganar tiempo sin descuidar la calidad.</p></div>
+  <button class="donebtn" data-op="done" data-k="r1">Marcar módulo como estudiado</button>
+</div>
+</details>
+
+<!-- MÓDULO 2 -->
+<details class="mod" id="m2" data-s="Módulo 2. Master Hearing, motions y Scheduling Order">
+<summary><span class="mnum">2</span><span class="msum"><small>Nivel 1 · 30 min</small><h2>Master Hearing, motions y Scheduling Order</h2></span><span class="chev">›</span></summary>
+<div class="mbody">
+  <div class="card key"><p class="lab">Objetivo del módulo</p><p>Al terminar, usted podrá relacionar cada motion con su propósito e identificar los dos plazos que fija una Scheduling Order.</p></div>
+  <p>Si la Individual es el examen final, las motions son las herramientas para ganar tiempo de estudio y la Scheduling Order es el calendario oficial que no se puede incumplir.</p>
+  <h3>Conceptos fundamentales</h3>
+  <div class="card con"><p class="lab">Concepto</p><p><b>Motion.</b> Petición formal al juez. <i>Ejemplo:</i> pedir que el caso se mueva a otra corte. <i>Cuándo se usa:</i> antes o durante la Master; si los abogados la ven viable, conviene presentarla antes.</p><p><b>Abogado de ICE.</b> Es la parte contraria en la audiencia; su papel equivale al de un fiscal.</p></div>
+  <h3>Desarrollo</h3>
+  <h4>Las motions más usadas</h4>
+  <div class="tbl"><table class="stack"><thead><tr><th>Motion</th><th>Para qué sirve</th><th>Dato práctico</th></tr></thead><tbody>
+  <tr><td data-l="Motion">Motion to Terminate</td><td data-l="Para qué">Pedir que el juez cierre el caso</td><td data-l="Dato">La favorita, si funciona</td></tr>
+  <tr><td data-l="Motion">Change of Venue</td><td data-l="Para qué">Mover el caso a una corte cercana al domicilio</td><td data-l="Dato">También sirve para salir de un juez difícil y para ganar tiempo. Se prueba domicilio con recibos de servicios (agua, luz)</td></tr>
+  <tr><td data-l="Motion">Motion para pedir tiempo</td><td data-l="Para qué">Pedir otra Master más adelante</td><td data-l="Dato">Ha dado meses de margen</td></tr>
+  <tr><td data-l="Motion">Webex motion</td><td data-l="Para qué">Comparecer por videollamada</td><td data-l="Dato">Se presenta en automático con el EOIR-28; últimamente cuesta más que la acepten</td></tr>
+  <tr><td data-l="Motion">Bond Hearing</td><td data-l="Para qué">Pedir libertad bajo fianza</td><td data-l="Dato">Solo detenidos</td></tr>
+  <tr><td data-l="Motion">Motion to Withdraw</td><td data-l="Para qué">Retirar la representación</td><td data-l="Dato">Cuando el cliente no acepta el consejo legal y no hay otra salida</td></tr>
+  <tr><td data-l="Motion">Witness list</td><td data-l="Para qué">Lista de testigos y lo que dirá cada uno</td><td data-l="Dato">Antes de la Individual</td></tr></tbody></table></div>
+  <p>Para saber si una motion ya tiene decisión, se puede llamar a la corte y hablar con el asistente del juez.</p>
+  <h4>La Scheduling Order</h4>
+  <div class="card key"><p class="lab">Indispensable</p><p>Trae <b>dos plazos</b>, que a veces coinciden: (1) el plazo para presentar el <b>relief</b>, que suele ser de 30 a 60 días, y (2) el plazo para entregar la <b>evidencia</b>. Los jueces son muy estrictos con ambos.</p></div>
+  <div class="card ej"><p class="lab">Ejemplo real del training</p><p>Una notificación llegó al correo de un abogado que ya no estaba en la firma. El equipo se enteró en la audiencia y tuvo que armar el 42B ese mismo día. Se presentó con la forma completa (el mínimo absoluto), pero sin toda la evidencia. En otro caso, un plazo incumplido terminó en orden de deportación.</p></div>
+  <div class="card ok"><p class="lab">Aplicación en su trabajo</p><ul><li>En cuanto llegue una Scheduling Order, registre ambos plazos en la lista de deadlines y avise al abogado.</li><li>Verifique a qué correo llegan las notificaciones de casos que cambiaron de abogado.</li></ul></div>
+  <div class="card warn"><p class="lab">Errores frecuentes</p><ul><li>Registrar solo el plazo del relief y olvidar el de la evidencia.</li><li>Confiar en que la ventana para agregar evidencia compensará un paquete incompleto.</li></ul></div>
+  <div class="activity" data-act="m2"></div>
+  <div class="card key"><p class="lab">Síntesis</p><p>Las motions ganan tiempo; la Scheduling Order fija dos plazos que no se pierden. Ante cualquier notificación, registre, avise y verifique.</p></div>
+  <button class="donebtn" data-op="done" data-k="r2">Marcar módulo como estudiado</button>
+</div>
+</details>
+
+<!-- MÓDULO 3 -->
+<details class="mod" id="m3" data-s="Módulo 3. Mapa de alivios y el 42B">
+<summary><span class="mnum">3</span><span class="msum"><small>Nivel 2 · 40 min</small><h2>Mapa de alivios y el 42B</h2></span><span class="chev">›</span></summary>
+<div class="mbody">
+  <div class="card key"><p class="lab">Objetivo del módulo</p><p>Al terminar, usted podrá explicar qué es un relief, enumerar los requisitos del 42B y evaluar si un hardship es fuerte o débil.</p></div>
+  <p>El relief es la defensa del cliente. Hay varias opciones, pero el 42B es el alivio que más usa la firma: si usted lo domina, domina la mayor parte del trabajo del área.</p>
+  <h3>Conceptos fundamentales</h3>
+  <div class="card con"><p class="lab">Concepto</p><p><b>Relief (alivio).</b> La aplicación con la que se intenta evitar la deportación. <b>El abogado decide qué alivio se usa; el equipo reúne la evidencia y arma el caso.</b></p><p><b>Hardship.</b> Perjuicio grave que la deportación causaría a la familia del cliente en Estados Unidos. <i>Ejemplo:</i> un hijo ciudadano con una enfermedad grave que depende de los cuidados de su madre.</p><p><b>Familiar calificado.</b> Hijo, cónyuge o padre que es ciudadano o residente. Solo su hardship cuenta.</p></div>
+  <h3>Desarrollo</h3>
+  <h4>Recurso visual: ruta para pensar qué alivio evaluar</h4>
+  <p style="color:var(--mut);font-size:15px">Simplificación para estudiar. El abogado decide y puede combinar varias vías.</p>
+  <div class="tree">
+    <div class="tr"><div class="tq">¿Es residente permanente?</div><div class="ta">sí</div><div class="to">42A (con delitos: evaluar perdón 212(h))</div></div><div class="tno">no ↓</div>
+    <div class="tr"><div class="tq">¿Fue víctima de abuso de su cónyuge?</div><div class="ta">sí</div><div class="to">VAWA Cancellation (3 años)</div></div><div class="tno">no ↓</div>
+    <div class="tr"><div class="tq">¿10 años y familiar calificado con hardship fuerte?</div><div class="ta">sí</div><div class="to hl"><b>42B</b> · el alivio más usado</div></div><div class="tno">no ↓</div>
+    <div class="tr"><div class="tq">¿Tiene miedo extremo de regresar a su país?</div><div class="ta">sí</div><div class="to">Asilo (con delitos graves: CAT)</div></div><div class="tno">no ↓</div>
+    <div class="tr"><div class="tq">¿Tiene familiar que lo pida y entrada legal?</div><div class="ta">sí</div><div class="to">Ajuste de estatus (mejor devolver el caso a USCIS)</div></div><div class="tno">no ↓</div>
+    <div class="tr"><div class="to" style="grid-column:1/-1">Salida voluntaria, si el abogado la recomienda</div></div>
+  </div>
+  <h4>El 42B paso a paso</h4>
+  <div class="card key"><p class="lab">Indispensable: requisitos vistos en el training</p><ol><li><b>10 años</b> de presencia física continua en Estados Unidos.</li><li><b>Hardship fuerte</b> de un familiar calificado.</li><li><b>Buen carácter moral.</b></li></ol></div>
+  <div class="two"><div><h4 style="margin-top:0;color:var(--warn)">No alcanza</h4><ul><li>Solo tener hijos menores ciudadanos</li><li>Solo tener cónyuge ciudadano</li><li>Asma o autismo leve</li><li>Enfermedades del propio cliente</li></ul></div><div><h4 style="margin-top:0;color:var(--ej)">Puede alcanzar</h4><ul><li>Hijo con una condición médica grave</li><li>Cónyuge ciudadano o residente con condición fuerte</li><li>Condición documentada desde antes del NTA</li><li>Dependencia total que nadie más puede cubrir</li></ul></div></div>
+  <p>Según la abogada, los jueces quieren ver algo muy grave, como que el hijo podría morir. Ganar un 42B es difícil: existe un límite anual nacional de aprobaciones muy bajo. Por eso la apuesta real es que un 42B sólido mueva la Individual 2 o 3 años; aun así, se prepara como si se fuera a ganar.</p>
+  <h4>Evidencia básica</h4>
+  <div class="tbl"><table class="stack"><thead><tr><th>Para probar</th><th>Pida</th></tr></thead><tbody>
+  <tr><td data-l="Probar">Los 10 años</td><td data-l="Pida">Taxes de todos los años, bills, licencias viejas, cartas, estados de cuenta: todo con fecha, nombre y dirección</td></tr>
+  <tr><td data-l="Probar">Vínculos</td><td data-l="Pida">Actas de nacimiento de los hijos, acta de matrimonio</td></tr>
+  <tr><td data-l="Probar">Buen carácter moral</td><td data-l="Pida">Taxes, récords escolares de los hijos, historial criminal completo</td></tr>
+  <tr><td data-l="Probar">Hardship</td><td data-l="Pida">Récords médicos completos, carta del médico tratante, constancias de escuela especial</td></tr></tbody></table></div>
+  <div class="card ok"><p class="lab">Buena práctica</p><p>Los taxes son la evidencia más versátil: prueban domicilio, empleo, patrimonio y buen carácter moral al mismo tiempo. Pida récords médicos desde la primera consulta: una condición que “aparece” después del NTA resulta sospechosa.</p></div>
+  <div class="card ej"><p class="lab">Ejemplo práctico (ficticio)</p><p>Rosa tiene 13 años en Estados Unidos y una hija ciudadana de 9 años con epilepsia refractaria, con hospitalizaciones desde 2021. Ella la lleva a todas sus citas. Su caso tiene tiempo, familiar calificado y un hardship documentado desde antes del NTA: es un buen candidato a 42B.</p></div>
+  <div class="card warn"><p class="lab">Errores frecuentes</p><ul><li>Prometer al cliente que el 42B se va a ganar.</li><li>Usar como hardship la diabetes o el estrés del propio cliente.</li></ul></div>
+  <div class="activity" data-act="m3"></div>
+  <div class="card key"><p class="lab">Síntesis</p><p>42B = 10 años + hardship fuerte de un familiar calificado + buen carácter moral. Tener hijos ciudadanos no basta. Casi nunca se gana, pero un 42B sólido compra años.</p></div>
+  <button class="donebtn" data-op="done" data-k="r3">Marcar módulo como estudiado</button>
+</div>
+</details>
+
+<!-- MÓDULO 4 -->
+<details class="mod" id="m4" data-s="Módulo 4. VAWA Cancellation, asilo, CAT, salida voluntaria y otros alivios">
+<summary><span class="mnum">4</span><span class="msum"><small>Nivel 2 · 35 min</small><h2>VAWA Cancellation, asilo, CAT y salida voluntaria</h2></span><span class="chev">›</span></summary>
+<div class="mbody">
+  <div class="card key"><p class="lab">Objetivo del módulo</p><p>Al terminar, usted podrá diferenciar los alivios alternativos al 42B y reconocer los riesgos de la salida voluntaria.</p></div>
+  <p>Cuando el 42B no aplica, existen otras vías. Cada una responde a una situación distinta del cliente.</p>
+  <h3>Conceptos y desarrollo</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Alivio</th><th>Para quién</th><th>Idea clave</th><th>Cuidado con</th></tr></thead><tbody>
+  <tr><td data-l="Alivio"><b>VAWA Cancellation</b></td><td data-l="Para quién">Víctimas de abuso del cónyuge</td><td data-l="Idea">Solo 3 años de residencia; idealmente la I-360 ya presentada</td><td data-l="Cuidado">En la práctica el abusador es el cónyuge; hay que probar abuso y matrimonio real</td></tr>
+  <tr><td data-l="Alivio"><b>Asilo</b></td><td data-l="Para quién">Miedo extremo de regresar</td><td data-l="Idea">Puede presentarse para ganar tiempo</td><td data-l="Cuidado">Casi no funciona para México: el gobierno responde que se mude a otra zona</td></tr>
+  <tr><td data-l="Alivio"><b>CAT</b></td><td data-l="Para quién">Quien no califica para asilo por delitos graves</td><td data-l="Idea">Protección contra la deportación</td><td data-l="Cuidado">Su alcance exacto lo explica el abogado</td></tr>
+  <tr><td data-l="Alivio"><b>Salida voluntaria</b></td><td data-l="Para quién">Quien no tiene otras opciones</td><td data-l="Idea">Menos dañina que una deportación; deja opciones para regresar</td><td data-l="Cuidado">No está garantizada y el cliente debe seguir yendo a la corte</td></tr>
+  <tr><td data-l="Alivio"><b>Ajuste de estatus</b></td><td data-l="Para quién">“Cliente ideal”: entrada legal, familiar que lo pide, sin récord</td><td data-l="Idea">Suele convenir pedir que el caso regrese a USCIS</td><td data-l="Cuidado">Los jueces son más estrictos</td></tr>
+  <tr><td data-l="Alivio"><b>245(i), 42A, 212(h)</b></td><td data-l="Para quién">Casos especiales</td><td data-l="Idea">Petición antigua; residentes; perdón por delitos</td><td data-l="Cuidado">Fechas y requisitos: confirmar con el abogado</td></tr></tbody></table></div>
+  <div class="card con"><p class="lab">Concepto</p><p><b>Lozada.</b> Queja de un cliente contra su abogado anterior por mala representación, usada para intentar reabrir un caso. <i>Cuándo aparece:</i> cuando el cliente pierde y alega que no se presentó una vía posible. Por eso el abogado evalúa todas las vías y documenta por qué no usa alguna.</p></div>
+  <div class="card ej"><p class="lab">Ejemplo real del training</p><p>Un cliente aceptó la salida voluntaria en una llamada con el abogado y se fue del país con una corte pendiente. El juez lo trató como un incumplimiento y emitió una orden de deportación. En otro caso, una clienta rechazó la salida voluntaria; la abogada documentó por escrito su explicación y, finalmente, el juez aprobó el retiro de la representación y le dio meses para buscar otro abogado.</p></div>
+  <div class="card ok"><p class="lab">Aplicación en su trabajo</p><ul><li>En casos VAWA, empiece la conversación por la parte amable (datos generales, familia) y explique con calma por qué se necesitan testigos.</li><li>En asilo, sea creativo: notas de amenaza, denuncias y cartas notarizadas del país de origen.</li><li>La salida voluntaria la explica el abogado, no el equipo.</li></ul></div>
+  <div class="card warn"><p class="lab">Errores frecuentes</p><ul><li>Decirle a un cliente que, como aceptó salida voluntaria, ya no necesita ir a la corte.</li><li>Ofrecer asilo como solución segura a un cliente mexicano.</li></ul></div>
+  <div class="activity" data-act="m4"></div>
+  <div class="card key"><p class="lab">Síntesis</p><p>VAWA Cancellation = 3 años + abuso del cónyuge. Asilo = miedo extremo. CAT protege a quien no puede tener asilo. La salida voluntaria es mejor que una deportación, pero el cliente debe presentarse a la corte.</p></div>
+  <button class="donebtn" data-op="done" data-k="r4">Marcar módulo como estudiado</button>
+</div>
+</details>
+
+<!-- MÓDULO 5 -->
+<details class="mod" id="m5" data-s="Módulo 5. Comunicación con el cliente y flujo interno">
+<summary><span class="mnum">5</span><span class="msum"><small>Nivel 2 · 30 min</small><h2>Comunicación con el cliente y flujo interno</h2></span><span class="chev">›</span></summary>
+<div class="mbody">
+  <div class="card key"><p class="lab">Objetivo del módulo</p><p>Al terminar, usted podrá responder preguntas de clientes sin dar consejo legal y describir el recorrido de un caso dentro de la firma.</p></div>
+  <h3>Conceptos fundamentales</h3>
+  <div class="card con"><p class="lab">Concepto</p><p><b>Legal advice.</b> Consejo legal: decirle al cliente qué debe hacer. Solo lo da el abogado. <b>Información:</b> explicar qué suele pasar. Eso sí lo puede dar el equipo.</p></div>
+  <h3>Desarrollo</h3>
+  <div class="two"><div><h4 style="margin-top:0;color:var(--ej)">Informar (sí)</h4><p>“Como le comentó la abogada, es importante presentarse. Yo no le puedo recomendar nada, pero si usted no acude a la corte a la que está citado, es muy probable que el juez emita en ese momento una orden de deportación.”</p></div><div><h4 style="margin-top:0;color:var(--warn)">Aconsejar (no)</h4><p>“Yo que usted no iría todavía.” · “Acepte la salida voluntaria, es lo mejor.” · También evite el extremo contrario de solo decir “no sé, le pregunto a la abogada”.</p></div></div>
+  <div class="card ok"><p class="lab">Buenas prácticas al pedir evidencia</p><ul><li>Sea categórico: si se pide, es porque la corte lo necesita.</li><li>El cliente no sabe qué evidencia tiene: usted debe pensar qué puede existir.</li><li>Pregunte detalles concretos (nombre del doctor, clínica, tratamiento).</li><li>Dé contención sin perder el objetivo de la llamada.</li></ul></div>
+  <h4>Recurso visual: recorrido del caso en la firma</h4>
+  <div class="flow">
+    <div class="fs"><b>Entrada</b><small>Customer Service, NTA que llega a El Paso o abogado de callbacks</small></div><div class="fa"></div>
+    <div class="fs"><b>Intake</b><small>Martina: historial migratorio y criminal, familia</small></div><div class="fa"></div>
+    <div class="fs"><b>Revisión de abogados</b><small>Alivio posible y si se acepta la representación</small></div><div class="fa"></div>
+    <div class="fs"><b>Llamada abogado–cliente</b><small>Agendada por Nicte o Roddy (legal assistants)</small></div><div class="fa"></div>
+    <div class="fs"><b>Venta</b><small>Incluye cobros extra: government fees, acompañamiento</small></div><div class="fa"></div>
+    <div class="fs"><b>Confirmación</b><small>Valeria avisa a Tony: EOIR-28 y Webex motion</small></div><div class="fa"></div>
+    <div class="fs hl"><b>Trabajo del relief</b><small>Paralegales de paquetes con el abogado</small></div>
+  </div>
+  <div class="card warn"><p class="lab">Cuellos de botella identificados</p><p>Solo dos paralegales saben armar paquetes y una persona (con apoyo) hace todas las motions. Esta guía existe para que más personas puedan hacerlo.</p></div>
+  <div class="activity" data-act="m5"></div>
+  <div class="card key"><p class="lab">Síntesis</p><p>Informe, no aconseje. Pida evidencia con firmeza y preguntas concretas. Insista siempre en que el cliente se presente a la corte.</p></div>
+  <button class="donebtn" data-op="done" data-k="r5">Marcar módulo como estudiado</button>
+</div>
+</details>
+
+<!-- MÓDULO 6 -->
+<details class="mod" id="m6" data-s="Módulo 6. Preparar la Individual: directo, contrainterrogatorio y redirect">
+<summary><span class="mnum">6</span><span class="msum"><small>Nivel 3 · 45 min</small><h2>Preparar la Individual</h2></span><span class="chev">›</span></summary>
+<div class="mbody">
+  <div class="card key"><p class="lab">Objetivo del módulo</p><p>Al terminar, usted podrá estructurar un interrogatorio directo, anticipar el contrainterrogatorio de ICE y clasificar preguntas según el momento de la audiencia.</p></div>
+  <p>En la Individual, el cliente cuenta su historia ante el juez. Usted ayuda a que la cuente completa, en orden y preparado para las preguntas difíciles.</p>
+  <h3>Recurso visual: los tres interrogatorios</h3>
+  <div class="three"><div><b>1. Directo</b><p style="margin:.3em 0 0">Nuestro abogado. Cuenta la historia que queremos vender.</p></div><div><b>2. Contrainterrogatorio</b><p style="margin:.3em 0 0">Abogado de ICE. Busca desacreditar al cliente.</p></div><div><b>3. Redirect</b><p style="margin:.3em 0 0">Nuestro abogado. Repara el daño y vuelve a la historia.</p></div></div>
+  <h3>Desarrollo</h3>
+  <h4>Paso 1. Decida qué se vende</h4>
+  <p>En VAWA: que el matrimonio fue real y abusivo, con todos los detalles. En 42B: que el familiar calificado necesita al cliente y nadie más puede cubrir su lugar. El caso original (por ejemplo, una I-130 negada) se estudia a fondo, porque de ahí saldrán las preguntas de ICE, pero <b>no es lo que se vende</b>.</p>
+  <h4>Paso 2. Ordene el directo</h4>
+  <ol><li>Datos generales.</li><li>Presencia física (mejor: fecha de entrada y domicilios de los últimos 5 años).</li><li>Relación y familia; en VAWA, el abuso incidente por incidente.</li><li>Buen carácter moral.</li><li>Hardship, al final y con todo detalle.</li></ol>
+  <h4>Paso 3. Cuente las debilidades antes que ICE</h4>
+  <div class="card con"><p class="lab">Concepto</p><p><b>Voltear una pregunta.</b> Formular en el directo, de manera amable y narrativa, lo que ICE atacaría, para que el cliente lo explique con su propia voz y en el contrainterrogatorio pueda decir: “como ya lo mencioné…”.</p></div>
+  <div class="card ej"><p class="lab">Ejemplo del training</p><p>Los registros escolares de dos niños con autismo muestran muchas faltas. En lugar de esperar “¿por qué sus hijos faltan tanto?”, el directo pregunta: “¿Cómo les va a sus hijos en la escuela?”, y la madre explica las crisis propias del autismo.</p></div>
+  <div class="card warn"><p class="lab">Límites</p><ul><li>Los errores de captura se corrigen con una aplicación enmendada; no se preguntan en audiencia.</li><li>Solo se aclaran en audiencia los errores que afectan un requisito (por ejemplo, una fecha que sugiere una salida del país).</li><li>No se le dicta la respuesta al cliente. “No recuerdo” solo cuando sea cierto.</li></ul></div>
+  <h4>Paso 4. Prepare el contrainterrogatorio y el redirect</h4>
+  <p>Póngase en el papel de ICE y sea más duro que ellos. Preguntas típicas: “Si su hija hace vida normal, ¿qué tanto le afecta?”, “Tiene hijos adultos: ¿no podrían cuidar a los menores?”, “Usted no es médica: ¿cómo sabe que en su país no hay atención?”.</p>
+  <div class="card ok"><p class="lab">Aplicación en su trabajo</p><p>El abogado aprueba la preparación antes de trabajarla con el cliente. Su propuesta de preguntas es un borrador para el abogado.</p></div>
+  <div class="activity" data-act="m6"></div>
+  <div class="card key"><p class="lab">Síntesis</p><p>Decida qué vende, ordene el directo, cuente las debilidades primero y practique un contrainterrogatorio más duro que el real.</p></div>
+  <button class="donebtn" data-op="done" data-k="r6">Marcar módulo como estudiado</button>
+</div>
+</details>
+
+<!-- MÓDULO 7 -->
+<details class="mod" id="m7" data-s="Módulo 7. Hardship, evidencia, testigos y expertos">
+<summary><span class="mnum">7</span><span class="msum"><small>Nivel 3 · 40 min</small><h2>Hardship, evidencia, testigos y expertos</h2></span><span class="chev">›</span></summary>
+<div class="mbody">
+  <div class="card key"><p class="lab">Objetivo del módulo</p><p>Al terminar, usted podrá distinguir evidencia fuerte de evidencia débil y construir los dos escenarios de hardship de un caso.</p></div>
+  <h3>Conceptos fundamentales</h3>
+  <div class="card con"><p class="lab">Concepto</p><p><b>IEP (plan educativo individualizado).</b> Documento escolar de un estudiante con discapacidad que describe sus apoyos. Existe porque la ley escolar estadounidense (IDEA) obliga a las escuelas públicas a dar educación especial. <i>Cuándo se usa:</i> para probar la condición de un niño y lo que necesita.</p></div>
+  <h3>Desarrollo</h3>
+  <h4>Recurso visual: los dos escenarios de hardship</h4>
+  <div class="two"><div><h4 style="margin-top:0">Si los hijos se van con el cliente</h4><ul><li>No hay terapias o escuelas especializadas cerca</li><li>Idioma: niños que hablan inglés en zonas con lenguas indígenas</li><li>Cambio de rutina, economía, inseguridad</li></ul></div><div><h4 style="margin-top:0">Si los hijos se quedan en EE. UU.</h4><ul><li>Nadie más puede cuidarlos</li><li>Riesgo de foster care y separación de hermanos</li><li>Familia reconstituida: el padrastro no tiene derechos sin adopción</li></ul></div></div>
+  <div class="card warn"><p class="lab">Advertencias</p><ul><li>Al juez solo le importa el familiar calificado.</li><li>No diga que el cliente no puede pagar la atención de sus hijos: ICE lo usará en contra.</li><li>No exponga a otro cliente de la firma (por ejemplo, un esposo que también es cliente).</li></ul></div>
+  <h4>Evidencia, testigos y expertos</h4>
+  <div class="tbl"><table class="stack"><thead><tr><th>Elemento</th><th>Fuerte</th><th>Débil</th></tr></thead><tbody>
+  <tr><td data-l="Elemento">Expediente médico</td><td data-l="Fuerte">Completo, reciente, con evaluaciones y notas</td><td data-l="Débil">Resumen “para la corte” o de hace años</td></tr>
+  <tr><td data-l="Elemento">Escuela</td><td data-l="Fuerte">IEP, evaluaciones psicoeducativas, coordinador como testigo</td><td data-l="Débil">Solo boletas</td></tr>
+  <tr><td data-l="Elemento">Expertos</td><td data-l="Fuerte">Terapeuta con meses o años de tratamiento</td><td data-l="Débil">Evaluación única; psicólogo del país de origen</td></tr>
+  <tr><td data-l="Elemento">Cartas</td><td data-l="Fuerte">Recientes y concretas: si pueden o no cuidar y por qué</td><td data-l="Débil">“Es muy buena persona”</td></tr>
+  <tr><td data-l="Elemento">Manutención</td><td data-l="Fuerte">Orden judicial incumplida por el padre</td><td data-l="Débil">“El papá no ayuda”, sin documento</td></tr></tbody></table></div>
+  <div class="card ej"><p class="lab">Ejemplo de carta concreta</p><p>“Soy hermana de la señora. Soy madre soltera, tengo tres hijos y gano 2,000 dólares al mes. Aunque quiero a mis sobrinos, no podría cuidarlos.”</p></div>
+  <div class="card ok"><p class="lab">Aplicación en su trabajo</p><p>Los expertos los paga el cliente: explíquele que es un costo extra, sin garantía, para fortalecer el caso. Si el experto tendría que viajar, el abogado puede pedir que declare por Webex.</p></div>
+  <div class="activity" data-act="m7"></div>
+  <div class="card key"><p class="lab">Síntesis</p><p>El hardship es del familiar calificado. Analice los dos escenarios y el peor caso. La mejor evidencia es completa, reciente y viene de quien conoce al paciente o al alumno.</p></div>
+  <button class="donebtn" data-op="done" data-k="r7">Marcar módulo como estudiado</button>
+</div>
+</details>
+
+<!-- MÓDULO 8 -->
+<details class="mod" id="m8" data-s="Módulo 8. Revisión de la forma 42B, paquete e IA">
+<summary><span class="mnum">8</span><span class="msum"><small>Nivel 3 · 35 min</small><h2>Forma 42B, paquete de relief e IA</h2></span><span class="chev">›</span></summary>
+<div class="mbody">
+  <div class="card key"><p class="lab">Objetivo del módulo</p><p>Al terminar, usted podrá detectar errores en una forma 42B, ordenar un paquete de relief y usar la IA dentro de límites seguros.</p></div>
+  <h3>Desarrollo</h3>
+  <h4>Checklist de revisión de la forma 42B</h4>
+  <div class="card ok"><p class="lab">Checklist</p><ul>
+  <li>Familiar calificado hijo: menor de 21 años, soltero e hijo legal (si el padre no aparece en el acta, debe haberlo reconocido).</li>
+  <li>Si el familiar calificado es el cónyuge y es el abusador en un VAWA: explicación muy sólida.</li>
+  <li>Fecha de entrada: 10 años reales (3 en VAWA Cancellation).</li>
+  <li>Coherencia de fechas (por ejemplo, entrada del cónyuge y nacimiento de los hijos).</li>
+  <li>Empleos: en casos de visa T, que aparezca el empleo donde ocurrió la trata.</li>
+  <li>Hardship (pregunta 44): addendum completo con términos clínicos precisos.</li>
+  <li>Patrimonio completo; el abogado decide cómo argumentarlo.</li>
+  <li>Errores de captura: aplicación enmendada antes de la audiencia.</li></ul></div>
+  <h4>Orden del paquete</h4>
+  <ol><li>Cover (portada que explica el paquete).</li><li>La forma (unas 8 o 9 páginas).</li><li>Comprobante de pago: lo agrega quien hace el cobro.</li><li>Recibos de USCIS por importancia; en VAWA: I-360, I-485, I-765, I-131.</li><li>Evidencia.</li></ol>
+  <p>Lo ideal es presentar el paquete completo desde el principio. La meta propuesta en el training es presentar en un máximo de 45 días.</p>
+  <h4>Inteligencia artificial: sí y no</h4>
+  <div class="two"><div><h4 style="margin-top:0;color:var(--ej)">Sí</h4><ul><li>Detectar inconsistencias entre declaración, forma y evidencia</li><li>Usar el formato de preguntas de la abogada como estructura</li><li>Generar un primer borrador</li></ul></div><div><h4 style="margin-top:0;color:var(--warn)">No</h4><ul><li>Presentar algo sin revisión del abogado</li><li>Usar cifras sin verificarlas en la fuente</li><li>Sustituir la estrategia del abogado</li></ul></div></div>
+  <div class="card con"><p class="lab">Concepto</p><p><b>Addendum.</b> Hoja anexa a la forma para explicar a detalle una respuesta. <i>Ejemplo:</i> la pregunta 44 dice “mi hijo tiene autismo”; el addendum explica diagnóstico, terapias, cuidados y escenarios. <i>Cuándo se usa:</i> siempre que el espacio de la forma no alcance para el hardship.</p></div>
+  <div class="activity" data-act="m8"></div>
+  <div class="card key"><p class="lab">Síntesis</p><p>Revise la forma punto por punto y enmiende los errores. Arme el paquete completo desde el inicio. La IA ayuda a arrancar; todo pasa por el abogado y todo dato se verifica.</p></div>
+  <button class="donebtn" data-op="done" data-k="r8">Marcar módulo como estudiado</button>
+</div>
+</details>
+</section>
+
+<style>
+.case{border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+.case .lvlc{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--priT);color:var(--pri);margin-bottom:8px}
+.case dl{display:grid;grid-template-columns:160px minmax(0,1fr);gap:6px 14px;margin:10px 0}
+.case dt{font-weight:600;color:var(--mut)}.case dd{margin:0}
+@media(max-width:600px){.case dl{grid-template-columns:minmax(0,1fr)}.case dt{margin-top:6px}}
+</style>
+<section id="casos" data-s="Casos prácticos">
+  <h2>Casos prácticos</h2>
+  <p>Tres misiones de dificultad creciente. Lea el contexto, tome una decisión y revise la solución, su justificación y las consecuencias de cada alternativa. Los casos son ficticios, creados con fines educativos a partir de situaciones mencionadas en el training.</p>
+  <div class="case"><span class="lvlc">Misión 1 · Básica</span><h3 style="margin-top:4px">La llamada de don Ernesto</h3>
+    <dl><dt>Contexto</dt><dd>Don Ernesto, cliente en libertad, tiene su primera Master Hearing en dos semanas.</dd><dt>Situación</dt><dd>Le llama muy asustado: cree que ese día lo van a deportar y piensa no ir.</dd><dt>Información disponible</dt><dd>La Master es de procedimiento. Usted no es abogado. El abogado del caso puede atenderlo esta semana.</dd></dl>
+    <div class="activity" data-act="c1"></div></div>
+  <div class="case"><span class="lvlc">Misión 2 · Intermedia</span><h3 style="margin-top:4px">La Scheduling Order que nadie vio</h3>
+    <dl><dt>Contexto</dt><dd>Un caso cambió de abogado hace un mes.</dd><dt>Situación</dt><dd>Al revisar el portal, usted descubre una Scheduling Order que llegó al correo del abogado anterior. El relief vence en 5 días y el paquete está a medias.</dd><dt>Información disponible</dt><dd>Tiene la forma 42B casi completa, taxes de 6 de los 10 años y el diagnóstico médico del hijo. El plazo de evidencia es 30 días antes de la Individual, aún sin fecha.</dd></dl>
+    <div class="activity" data-act="c2"></div></div>
+  <div class="case"><span class="lvlc">Misión 3 · Avanzada</span><h3 style="margin-top:4px">Las faltas escolares de Mateo</h3>
+    <dl><dt>Contexto</dt><dd>Lupita presenta un 42B por su hijo ciudadano Mateo, de 7 años, con autismo. La Individual es en seis semanas.</dd><dt>Situación</dt><dd>El expediente ya presentado incluye registros escolares con 22 faltas en el año. La declaración de Lupita dice que siempre lleva a su hijo a la escuela.</dd><dt>Información disponible</dt><dd>El médico tratante explica que el autismo de Mateo provoca crisis y dificultades de comunicación. El abogado le pide una propuesta para el interrogatorio.</dd></dl>
+    <div class="activity" data-act="c3"></div></div>
+</section>
+
+<section id="errores" data-s="Errores frecuentes y buenas prácticas">
+  <h2>Errores frecuentes y buenas prácticas</h2>
+  <p>La columna “Tipo” distingue entre <b>regla del training</b> (indicada de forma expresa como obligatoria en las sesiones) y <b>recomendación</b> (práctica sugerida). Ninguna proviene de un documento institucional escrito; si existe una política de la firma, esa prevalece.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Qué hacer</th><th>Qué no hacer</th><th>Por qué es incorrecto</th><th>Cómo prevenirlo</th><th>Si ya ocurrió</th><th>Tipo</th></tr></thead><tbody>
+  <tr><td data-l="Hacer">Registrar los dos plazos de la Scheduling Order</td><td data-l="No hacer">Dejarlo para después</td><td data-l="Por qué">Un plazo vencido puede terminar en orden de deportación</td><td data-l="Prevenir">Lista de deadlines y aviso inmediato al abogado</td><td data-l="Si ocurrió">Avise de inmediato al abogado; él evalúa opciones (en el training se mencionó intentar reabrir)</td><td data-l="Tipo">Regla del training</td></tr>
+  <tr><td data-l="Hacer">Dar información</td><td data-l="No hacer">Dar legal advice</td><td data-l="Por qué">Solo el abogado puede aconsejar; expone a la firma</td><td data-l="Prevenir">Usar frases de información y remitir decisiones al abogado</td><td data-l="Si ocurrió">Informe al abogado para que aclare con el cliente</td><td data-l="Tipo">Regla del training</td></tr>
+  <tr><td data-l="Hacer">Insistir en que el cliente se presente</td><td data-l="No hacer">Decir que con salida voluntaria ya no necesita ir</td><td data-l="Por qué">No presentarse provoca orden de deportación</td><td data-l="Prevenir">Recordatorio en cada contacto previo a la audiencia</td><td data-l="Si ocurrió">Avise de inmediato al abogado</td><td data-l="Tipo">Regla del training</td></tr>
+  <tr><td data-l="Hacer">Obtener aprobación del abogado antes de preparar al cliente</td><td data-l="No hacer">Preparar al cliente por cuenta propia</td><td data-l="Por qué">La estrategia es del abogado</td><td data-l="Prevenir">Enviar la propuesta de preguntas antes de la sesión</td><td data-l="Si ocurrió">Comparta con el abogado lo que se trabajó</td><td data-l="Tipo">Regla del training</td></tr>
+  <tr><td data-l="Hacer">Pedir expedientes completos y recientes</td><td data-l="No hacer">Aceptar resúmenes viejos o cartas genéricas</td><td data-l="Por qué">El juez no les da peso</td><td data-l="Prevenir">Pedir documentos concretos desde el inicio</td><td data-l="Si ocurrió">Usar la ventana para suplementar evidencia</td><td data-l="Tipo">Recomendación</td></tr>
+  <tr><td data-l="Hacer">Aclarar inconsistencias en el directo</td><td data-l="No hacer">Dejar que ICE las saque primero</td><td data-l="Por qué">El cliente pierde credibilidad</td><td data-l="Prevenir">Revisar declaración, forma y evidencia antes del interrogatorio</td><td data-l="Si ocurrió">Prever preguntas de redirect con el abogado</td><td data-l="Tipo">Recomendación</td></tr>
+  <tr><td data-l="Hacer">Verificar fechas y familiar calificado</td><td data-l="No hacer">Presentar la forma sin revisarla</td><td data-l="Por qué">Puede invalidar el requisito o negar el caso</td><td data-l="Prevenir">Checklist del Módulo 8</td><td data-l="Si ocurrió">Proponer al abogado una aplicación enmendada</td><td data-l="Tipo">Recomendación</td></tr>
+  <tr><td data-l="Hacer">Verificar datos que da la IA</td><td data-l="No hacer">Copiar estadísticas sin fuente</td><td data-l="Por qué">Un dato falso daña la credibilidad en corte</td><td data-l="Prevenir">Buscar la fuente original</td><td data-l="Si ocurrió">Avisar al abogado y corregir antes de presentar</td><td data-l="Tipo">Recomendación</td></tr>
+  </tbody></table></div>
+</section>
+
+<style>
+.ex-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.ex-head div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ex-head small{display:block;color:var(--mut);font-size:13px}
+.ex-head b{font:700 22px "Space Grotesk",sans-serif}
+.cfg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cfg input{width:90px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:var(--bg)}
+.result{border-radius:12px;padding:18px;margin:16px 0}
+.result.pass{background:var(--ejT);border:1px solid var(--ej)}.result.fail{background:var(--warnT);border:1px solid var(--warn)}
+.big{font:700 clamp(36px,6vw,56px)/1 "Space Grotesk",sans-serif}
+.cat{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.cat .tk{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.cat .tk i{display:block;height:100%;background:var(--pri)}
+.cat span:last-child{text-align:right;white-space:nowrap}
+.qcat{font-size:12px;font-weight:700;color:var(--mut);margin-right:6px}
+@media(max-width:600px){.cat{grid-template-columns:110px minmax(0,1fr) 50px}}
+</style>
+<section id="evaluacion" data-s="Evaluación final">
+  <h2>Evaluación final</h2>
+  <p><b>Instrucciones.</b> Responda las 20 preguntas y presione “Calificar”. Cada pregunta vale 5 puntos. La distribución es: conocimientos fundamentales 20 %, comprensión e interpretación 30 % y aplicación práctica y toma de decisiones 50 %. Al calificar verá la respuesta correcta, su justificación y recomendaciones de reforzamiento por módulo.</p>
+  <div class="ex-head"><div><small>Preguntas</small><b>20</b></div><div><small>Fundamentos</small><b>4 · 20 %</b></div><div><small>Comprensión</small><b>6 · 30 %</b></div><div><small>Aplicación</small><b>10 · 50 %</b></div></div>
+  <div class="cfg"><label for="pass"><b>Porcentaje de aprobación</b> (configurable):</label><input id="pass" type="number" min="50" max="100" step="5" value="85"><span>%</span></div>
+  <p style="font-size:15px;color:var(--mut)"><b>Criterios de evaluación:</b> la respuesta correcta es la que respeta los requisitos vistos en el training, protege los plazos, evita dar consejo legal y fortalece la credibilidad del cliente.</p>
+  <div class="activity" id="exam" style="border-color:var(--pri);background:var(--bg)"></div>
+</section>
+
+<style>
+.qr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.fc{min-height:120px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.fc b{font-family:"Space Grotesk",sans-serif;font-size:17px}
+.fc small{color:var(--mut);font-size:13px}
+.fc.flip{background:var(--conT);border-color:var(--con)}
+.fc[hidden]{display:none}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}
+.faq summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:700px){.qr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="consulta" data-s="Consulta rápida">
+  <h2>Consulta rápida</h2>
+  <p>Esta sección se puede usar por sí sola durante el trabajo diario.</p>
+  <div class="qr">
+    <div class="card key"><p class="lab">Conceptos indispensables</p><ul><li>Master = procedimiento; Individual = decisión.</li><li>42B = 10 años + hardship de familiar calificado + buen carácter moral.</li><li>VAWA Cancellation = 3 años + abuso del cónyuge.</li><li>Scheduling Order = plazo del relief + plazo de evidencia.</li><li>Informar sí; aconsejar no.</li></ul></div>
+    <div class="card warn"><p class="lab">Alertas importantes</p><ul><li>Plazo vencido → riesgo de orden de deportación.</li><li>Cliente que no se presenta → orden de deportación.</li><li>Notificaciones en correos de abogados que ya no están.</li><li>Datos de IA sin verificar.</li></ul></div>
+  </div>
+  <h3>Procedimiento esencial del equipo</h3>
+  <ol><li>Recibir el caso confirmado (EOIR-28 y Webex ya presentados).</li><li>Registrar plazos de la Scheduling Order y avisar al abogado.</li><li>Pedir evidencia por requisito: tiempo, vínculos, carácter moral, hardship.</li><li>Llenar y revisar la forma con el checklist; addendum de hardship.</li><li>Case review con el abogado; armar y presentar el paquete.</li><li>Preparar testigos, witness list y propuesta de interrogatorio para aprobación del abogado.</li></ol>
+  <h3>Checklist de aplicación antes de presentar</h3>
+  <div class="card ok"><p class="lab">Checklist</p><ul><li>Plazos registrados y confirmados con el abogado.</li><li>Familiar calificado acreditado (edad, estado civil, filiación).</li><li>Fechas coherentes y 10 años (o 3) cubiertos.</li><li>Hardship con addendum y evidencia completa y reciente.</li><li>Historial criminal obtenido.</li><li>Paquete en orden: cover, forma, pago, recibos, evidencia.</li></ul></div>
+  <h3>Tabla de consulta rápida</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Situación</th><th>Qué hacer</th><th>Módulo</th></tr></thead><tbody>
+  <tr><td data-l="Situación">El cliente teme ir a la Master</td><td data-l="Qué hacer">Explicar que es de procedimiento e informar el riesgo de no ir</td><td data-l="Módulo">1 y 5</td></tr>
+  <tr><td data-l="Situación">Llega una Scheduling Order</td><td data-l="Qué hacer">Registrar ambos plazos y avisar al abogado</td><td data-l="Módulo">2</td></tr>
+  <tr><td data-l="Situación">Hijos sanos y sin condición</td><td data-l="Qué hacer">Hardship débil: comentar con el abogado otras vías</td><td data-l="Módulo">3 y 4</td></tr>
+  <tr><td data-l="Situación">Cliente pregunta qué le conviene</td><td data-l="Qué hacer">Agendar la llamada con el abogado</td><td data-l="Módulo">5</td></tr>
+  <tr><td data-l="Situación">Inconsistencia en el expediente</td><td data-l="Qué hacer">Proponer una pregunta volteada en el directo</td><td data-l="Módulo">6</td></tr>
+  <tr><td data-l="Situación">Diagnóstico viejo o resumido</td><td data-l="Qué hacer">Pedir expediente completo, IEP y constancia de terapias</td><td data-l="Módulo">7</td></tr>
+  <tr><td data-l="Situación">Error en la forma ya presentada</td><td data-l="Qué hacer">Proponer al abogado una aplicación enmendada</td><td data-l="Módulo">8</td></tr></tbody></table></div>
+  <h3>Glosario en tarjetas</h3>
+  <p style="color:var(--mut);font-size:15px">Toque una tarjeta para ver la definición. El buscador superior también filtra estas tarjetas.</p>
+  <div class="flash" id="gloss"></div>
+  <h3>Preguntas frecuentes</h3>
+  <div class="faq">
+    <details><summary>¿Puedo decirle al cliente qué alivio le conviene?</summary><p>No. Eso es consejo legal y lo da el abogado. Usted puede explicar en qué consiste cada alivio de forma general.</p></details>
+    <details><summary>¿Qué hago si el cliente dice que ya entregó todo?</summary><p>Explique con firmeza que cada documento se pide porque la corte lo necesita y que un expediente completo fortalece su caso.</p></details>
+    <details><summary>¿Se pregunta en audiencia por cada error de la forma?</summary><p>No. Los errores de captura se corrigen con una aplicación enmendada. Solo se aclaran en audiencia los que afectan un requisito.</p></details>
+    <details><summary>¿Sirve que el cliente tenga una enfermedad?</summary><p>No como hardship del 42B. Solo cuenta el hardship del familiar calificado.</p></details>
+    <details><summary>¿Quién paga a los expertos?</summary><p>El cliente. La firma no los paga, y el cliente puede decidir no contratarlos.</p></details>
+    <details><summary>¿Puedo usar IA para preparar preguntas?</summary><p>Sí, como borrador. El abogado revisa y aprueba, y todo dato se verifica en su fuente.</p></details>
+    <details><summary>¿Cuánto cuesta presentar el 42B?</summary><p>En el training se mencionó una cuota de 1,720 dólares. Confírmela antes de comunicarla al cliente.</p></details>
+  </div>
+</section>
+
+<section id="validacion" data-s="Información pendiente de validación">
+  <h2>Información pendiente de validación</h2>
+  <p>Estos puntos se mencionaron en el training con dudas, contradicciones o vacíos. Deben confirmarse con el área responsable antes de usarse como información oficial.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Tema</th><th>Qué se dijo</th><th>Por qué revisar</th></tr></thead><tbody>
+  <tr><td data-l="Tema">Límite anual de 42B</td><td data-l="Qué se dijo">“Creo que es 4,000”</td><td data-l="Revisar">Se dijo sin certeza</td></tr>
+  <tr><td data-l="Tema">Cuota del 42B</td><td data-l="Qué se dijo">Subió de unos 1,600 a 1,720 dólares</td><td data-l="Revisar">Monto reciente; puede cambiar</td></tr>
+  <tr><td data-l="Tema">Fecha del 245(i)</td><td data-l="Qué se dijo">“20 de abril de 2001”</td><td data-l="Revisar">La fecha comúnmente citada es el 30 de abril de 2001</td></tr>
+  <tr><td data-l="Tema">Protección CAT en un caso público</td><td data-l="Qué se dijo">Se citó como ejemplo de CAT</td><td data-l="Revisar">Confirmar el tipo de protección antes de usarlo</td></tr>
+  <tr><td data-l="Tema">Requisitos de VAWA Cancellation</td><td data-l="Qué se dijo">“No necesitamos salud”</td><td data-l="Revisar">Palabra probablemente mal transcrita</td></tr>
+  <tr><td data-l="Tema">Números de preguntas de la forma 42B</td><td data-l="Qué se dijo">17, 19, 33 y 44</td><td data-l="Revisar">Tomados de la sesión; verificar con la versión vigente de la forma</td></tr>
+  <tr><td data-l="Tema">Plazo de apelación</td><td data-l="Qué se dijo">“Normalmente 30 días”</td><td data-l="Revisar">Confirmar con el abogado</td></tr>
+  <tr><td data-l="Tema">Estadística de foster care</td><td data-l="Qué se dijo">Unos 40,000 menores con autismo o discapacidad intelectual (cerca del 9 %)</td><td data-l="Revisar">Obtenida con IA en sesión; verificar la fuente</td></tr>
+  <tr><td data-l="Tema">Apoyo en motions</td><td data-l="Qué se dijo">Emily o Noemí</td><td data-l="Revisar">Versiones distintas en la sesión</td></tr>
+  <tr><td data-l="Tema">Meta de 45 días y certificación de revisión</td><td data-l="Qué se dijo">Propuestas de la abogada</td><td data-l="Revisar">No son procedimiento aprobado</td></tr>
+  <tr><td data-l="Tema">Cobertura de las fuentes</td><td data-l="Qué se dijo">Transcripciones automáticas con huecos</td><td data-l="Revisar">Partes del Día 2 no se captaron; existe una segunda transcripción del Día 1 no incluida</td></tr>
+  </tbody></table></div>
+  <p style="color:var(--mut);font-size:14px">Fuentes: transcripciones del Training Removals, Día 1 (19/11/2026) y Día 2 (20/11/2026), y sus documentos de consulta. Los casos marcados como ficticios fueron creados con fines educativos.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+{
+const KEY='guiaRemovals.v1';
+let st={done:{},act:{},pass:85};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){st.done=s.done||{};st.act=s.act||{};st.pass=s.pass||85}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd()};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+const ACT={
+act0:{t:'tf',title:'Diagnóstico inicial',ins:'Marque si cada afirmación es verdadera o falsa.',items:[
+{q:'En la Master Hearing el juez decide si deporta al cliente.',a:false,why:'Falso. La Master es de procedimiento; el caso se decide en la Individual (Módulo 1).'},
+{q:'Tener hijos ciudadanos es suficiente para ganar un 42B.',a:false,why:'Falso. Se necesita un hardship fuerte, como una condición médica grave (Módulo 3).'},
+{q:'El paralegal puede recomendar al cliente que acepte la salida voluntaria.',a:false,why:'Falso. Eso es consejo legal; lo da el abogado (Módulos 4 y 5).'},
+{q:'Un error en una fecha de la forma 42B puede afectar el caso.',a:true,why:'Verdadero. Puede romper el requisito de 10 años o dejar mal al abogado (Módulo 8).'},
+{q:'La inteligencia artificial puede reemplazar la revisión del abogado.',a:false,why:'Falso. La IA ayuda a arrancar; el abogado revisa y aprueba todo (Módulo 8).'}]},
+m1:{t:'order',title:'Reto 1 · Ordene el proceso',ins:'Ordene las etapas del caso de la primera a la última con las flechas.',items:['Arresto o NTA','Master Hearing','Motions para ganar tiempo','Scheduling Order','Presentación del relief','Individual Hearing'],why:'El caso empieza con el arresto o el NTA, pasa por la Master y sus motions, la Scheduling Order fija el plazo del relief y, después de presentarlo, el juez fija la Individual.'},
+m2:{t:'match',title:'Reto 2 · Relacione cada motion',ins:'Elija para qué sirve cada motion.',opts:['Cerrar el caso','Cambiar de corte','Comparecer por videollamada','Pedir libertad bajo fianza','Retirar la representación'],items:[
+{t:'Motion to Terminate',c:0,why:'Pide al juez que cierre el caso.'},{t:'Change of Venue',c:1,why:'Mueve el caso a una corte cercana al domicilio.'},{t:'Webex motion',c:2,why:'Permite comparecer por videollamada.'},{t:'Bond Hearing',c:3,why:'Solo para detenidos: pedir fianza.'},{t:'Motion to Withdraw',c:4,why:'Retira la representación de la firma.'}]},
+m3:{t:'tf',title:'Reto 3 · Verdadero o falso con justificación',ins:'Decida y lea la justificación.',items:[
+{q:'Un cliente con 12 años en EE. UU. e hijos ciudadanos sanos tiene un hardship fuerte.',a:false,why:'Cumple el tiempo, pero hijos sanos sin una condición especial no alcanzan.'},
+{q:'La diabetes del propio cliente cuenta como hardship del 42B.',a:false,why:'Solo cuenta el hardship del familiar calificado.'},
+{q:'Los taxes pueden probar a la vez domicilio, empleo y buen carácter moral.',a:true,why:'Por eso son la evidencia más versátil del 42B.'},
+{q:'Un 42B sólido puede servir para mover la Individual varios años.',a:true,why:'Esa es la apuesta real, aunque se prepara como si se fuera a ganar.'},
+{q:'El paralegal decide qué alivio se presenta.',a:false,why:'Lo decide el abogado; el equipo reúne evidencia y arma el caso.'}]},
+m4:{t:'match',title:'Reto 4 · Relacione la situación con el alivio',ins:'Elija el alivio que el abogado probablemente evaluaría.',opts:['VAWA Cancellation','42B','Asilo','CAT','Ajuste de estatus'],items:[
+{t:'4 años en EE. UU., golpeada por su esposo ciudadano',c:0,why:'Abuso del cónyuge y solo 3 años requeridos.'},
+{t:'14 años en EE. UU., hijo ciudadano con cáncer',c:1,why:'Tiempo cumplido y hardship grave de un familiar calificado.'},
+{t:'Hondureño con amenazas de muerte documentadas, sin delitos',c:2,why:'Miedo extremo documentado.'},
+{t:'Persona con miedo extremo, pero con una condena grave',c:3,why:'No califica para asilo; CAT protege contra la deportación.'},
+{t:'Entró con visa, esposa ciudadana lo pide, sin récord',c:4,why:'Es el “cliente ideal”; suele convenir devolver el caso a USCIS.'}]},
+m5:{t:'mc',title:'Reto 5 · Elija la mejor respuesta',ins:'Elija la respuesta que informa sin aconsejar.',items:[
+{q:'“¿Usted qué me recomienda, pelear o irme?”',o:['“Yo que usted me iría, es lo más seguro.”','“No le puedo recomendar nada; esa decisión la toma con su abogado. Le agendo la llamada.”','“No sé, pregúntele a la abogada.”'],c:1,why:'Respeta el límite del consejo legal y ofrece una acción concreta.'},
+{q:'“Ya les mandé todo, ¿para qué quieren más papeles?”',o:['“Si no quiere, no pasa nada.”','“Lo necesitamos para la corte: un expediente completo fortalece su caso.”','“Mándelo cuando pueda.”'],c:1,why:'Ser categórico y explicar el propósito ayuda a obtener la evidencia.'},
+{q:'“Si no voy a la corte, ¿qué pasa?”',o:['“Es muy probable que el juez emita una orden de deportación en ese momento.”','“Nada, la abogada lo arregla.”','“Le recomiendo no ir todavía.”'],c:0,why:'Es información verdadera y no es un consejo.'}]},
+m6:{t:'match',title:'Reto 6 · Clasifique las preguntas',ins:'¿En qué momento de la Individual se haría cada pregunta?',opts:['Directo','Contrainterrogatorio','Redirect'],items:[
+{t:'“¿Cómo le va a su hijo en la escuela?”',c:0,why:'Pregunta narrativa de nuestro abogado.'},
+{t:'“Usted no es médica, ¿cómo sabe que allá no hay atención?”',c:1,why:'Busca desacreditar: típica de ICE.'},
+{t:'“Hace un momento le preguntaron por sus hijos mayores; ¿puede explicar por qué no pueden cuidar a Mateo?”',c:2,why:'Repara lo que dañó el contrainterrogatorio.'},
+{t:'“¿Cuándo entró a Estados Unidos?”',c:0,why:'Presencia física: parte del directo.'},
+{t:'“¿No es cierto que sus padres viven en su país?”',c:1,why:'Ataca la red de apoyo: típica de ICE.'}]},
+m7:{t:'match',title:'Reto 7 · Fuerte o débil',ins:'Clasifique cada evidencia.',opts:['Fuerte','Débil'],items:[
+{t:'Resumen médico de hace tres años',c:1,why:'Viejo y resumido.'},{t:'IEP y evaluación psicoeducativa del año actual',c:0,why:'Completo y reciente.'},{t:'Carta: “es muy buena persona”',c:1,why:'Genérica.'},{t:'Terapeuta que trata al niño desde hace dos años',c:0,why:'Relación de tratamiento prolongada.'},{t:'Orden de manutención incumplida por el padre',c:0,why:'Documento judicial que prueba dependencia.'},{t:'Psicólogo del país de origen',c:1,why:'Poco peso y abre un argumento a ICE.'}]},
+m8:{t:'multi',title:'Reto 8 · Encuentre los errores',ins:'Revise este resumen de una forma 42B y marque todo lo que es un problema.',items:[
+{t:'Fecha de entrada: hace 9 años y 11 meses',ok:true,why:'No cumple los 10 años.'},{t:'Hijo de 23 años como familiar calificado',ok:true,why:'Debe ser menor de 21.'},{t:'Pregunta 44: “mi hijo tiene autismo”, sin addendum',ok:true,why:'Falta desarrollar el hardship.'},{t:'Acta de nacimiento con ambos padres',ok:false,why:'Correcto: acredita la filiación.'},{t:'Taxes de los 10 años incluidos',ok:false,why:'Correcto: prueban tiempo y carácter moral.'}]},
+c1:{t:'mc',title:'Decisión',ins:'¿Qué le responde?',items:[{q:'Elija la mejor respuesta para don Ernesto.',o:['“No se preocupe, si no va no pasa nada.”','“Le recomiendo no ir hasta que tengamos todo listo.”','“La Master es una audiencia de procedimiento; ahí no se decide su caso. Si no se presenta, es muy probable que el juez ordene su deportación. Le agendo una llamada con su abogado.”','“Eso pregúnteselo a la abogada.”'],c:2,
+f:['Consecuencia: si no va, probablemente recibe una orden de deportación. Información falsa y peligrosa.','Consecuencia: es consejo legal y además lo expone a una orden de deportación.','','Consecuencia: el cliente se queda sin información y con miedo; el equipo no debe ser solo un “call center”.'],
+why:'Solución esperada: informar qué es la Master, informar el riesgo de no ir y conectar con el abogado. Justificación: da tranquilidad y datos reales sin dar consejo legal.'}]},
+c2:{t:'mc',title:'Decisión',ins:'¿Qué hace primero?',items:[{q:'Elija la acción correcta.',o:['Esperar a reunir los 10 años de taxes y presentar todo completo, aunque sea después del plazo.','Avisar de inmediato al abogado, registrar ambos plazos y priorizar la forma completa y la evidencia principal; planear lo que se suplementará.','Presentar lo que haya sin avisar a nadie para no preocupar al abogado.','Pedir al cliente que solicite una prórroga a la corte.'],c:1,
+f:['Consecuencia: el plazo vence y el cliente puede recibir una orden de deportación.','','Consecuencia: el abogado no puede decidir la estrategia ni revisar el paquete.','Consecuencia: el cliente no puede actuar por su cuenta; las peticiones a la corte las hace el abogado.'],
+why:'Solución esperada: avisar, registrar y priorizar. Justificación: los jueces son estrictos con los plazos; la forma completa es el mínimo absoluto y la evidencia restante puede agregarse antes de la Individual.'}]},
+c3:{t:'mc',title:'Decisión',ins:'¿Qué propone al abogado?',items:[{q:'Elija la mejor propuesta para el interrogatorio.',o:['No mencionar las faltas y esperar que ICE no las note.','Incluir en el directo una pregunta narrativa sobre la vida escolar de Mateo, para que Lupita explique cómo el autismo provoca crisis y faltas, apoyada en la carta del médico.','Pedir a Lupita que diga que Mateo nunca falta.','Retirar los registros escolares del expediente.'],c:1,
+f:['Consecuencia: ICE lo saca en el contrainterrogatorio y Lupita pierde credibilidad.','','Consecuencia: contradice la evidencia, daña la credibilidad y es éticamente inaceptable.','Consecuencia: la evidencia ya está presentada; ocultarla no es posible y genera más dudas.'],
+why:'Solución esperada: voltear la pregunta en el directo. Justificación: el cliente explica primero con su voz y la evidencia médica respalda la explicación; en el cross podrá decir “como ya lo mencioné”.'}]}
+};
+
+const EXAM=[
+{k:'F',m:1,q:'¿Qué documento inicia el proceso de un cliente que está en libertad?',o:['NTA','EOIR-28','Scheduling Order','I-130'],c:0,why:'El NTA (Notice to Appear) abre el caso.'},
+{k:'F',m:3,q:'¿Cuántos años de presencia continua pide el 42B?',o:['3','5','10','15'],c:2,why:'Diez años; la VAWA Cancellation pide tres.'},
+{k:'F',m:1,q:'¿En qué audiencia decide el juez el caso?',o:['Master Hearing','Bond Hearing','Individual Hearing','Ninguna; decide USCIS'],c:2,why:'La Individual es la audiencia de fondo.'},
+{k:'F',m:5,q:'¿Con qué formulario se registra el abogado ante la corte?',o:['I-360','EOIR-28','I-485','42A'],c:1,why:'El EOIR-28; con él se presenta la Webex motion.'},
+{k:'C',m:3,q:'¿Por qué se presenta un 42B aunque casi nunca se gane?',o:['Porque es obligatorio','Porque un 42B sólido puede postergar la Individual 2 o 3 años','Porque es el más barato','Porque lo pide ICE'],c:1,why:'La apuesta real es ganar tiempo, preparando el caso como si se fuera a ganar.'},
+{k:'C',m:4,q:'¿Cuál es la diferencia principal entre 42B y VAWA Cancellation?',o:['El idioma de la forma','VAWA Cancellation es para víctimas de abuso del cónyuge y pide 3 años','El 42B es solo para detenidos','No hay diferencia'],c:1,why:'VAWA Cancellation reduce el tiempo a 3 años para víctimas de abuso del cónyuge.'},
+{k:'C',m:4,q:'¿Por qué el asilo casi no funciona para clientes mexicanos?',o:['Porque México no firma tratados','Porque el gobierno argumenta que pueden mudarse a otra zona del país','Porque es muy caro','Porque solo aplica a detenidos'],c:1,why:'La violencia se considera normalizada y existe la reubicación interna.'},
+{k:'C',m:6,q:'¿Qué significa “voltear” una pregunta?',o:['Hacer la pregunta en inglés','Plantear en el directo, de forma narrativa, lo que ICE atacaría','Repetir la pregunta de ICE','Negarse a responder'],c:1,why:'Así el cliente explica primero con su propia voz.'},
+{k:'C',m:7,q:'¿Por qué la enfermedad del propio cliente no suma en el 42B?',o:['Porque no se puede probar','Porque al juez solo le importa el hardship del familiar calificado','Porque es confidencial','Porque solo cuenta en asilo'],c:1,why:'El 42B evalúa el perjuicio al familiar ciudadano o residente.'},
+{k:'C',m:2,q:'¿Qué fija la Scheduling Order?',o:['La fecha de la Master','El plazo del relief y el plazo de la evidencia','El monto de la fianza','El abogado del caso'],c:1,why:'Son dos plazos, que a veces coinciden.'},
+{k:'A',m:5,q:'Un cliente teme ir a la Master. ¿Qué le responde?',o:['“No vaya hasta que tengamos todo.”','“La Master es de procedimiento; si no va, es muy probable que ordenen su deportación.”','“Da igual si va o no.”','“Pregúntele a la abogada.”'],c:1,why:'Informa sin aconsejar y reduce el riesgo de que falte.'},
+{k:'A',m:3,q:'Cliente con 11 años, hijos adolescentes sanos y esposa ciudadana sin condiciones médicas. ¿Cómo evalúa el hardship?',o:['Fuerte','Débil: se debe comentar con el abogado','Irrelevante','Automáticamente aprobado'],c:1,why:'Tener familia ciudadana sin una condición especial no alcanza.'},
+{k:'A',m:4,q:'Clienta con 4 años en EE. UU., golpeada por su esposo residente. ¿Qué alivio evaluaría el abogado?',o:['42B','VAWA Cancellation','Ajuste de estatus','Salida voluntaria'],c:1,why:'No llega a 10 años, pero sí a 3, y hay abuso del cónyuge.'},
+{k:'A',m:2,q:'Llega una Scheduling Order con 30 días para el relief. ¿Cuál es su primera acción?',o:['Archivarla','Registrar ambos plazos y avisar al abogado','Esperar a que el abogado la vea','Llamar a ICE'],c:1,why:'Los plazos se registran y se comunican de inmediato.'},
+{k:'A',m:8,q:'La forma indica una entrada de hace 9 años y 11 meses. ¿Qué hace?',o:['Presentarla igual','Avisar al abogado antes de presentarla','Cambiar la fecha','Esperar a la audiencia'],c:1,why:'No cumple el requisito; el abogado decide cómo proceder. Nunca se altera un dato.'},
+{k:'A',m:7,q:'El diagnóstico de autismo es un resumen de hace dos años. ¿Qué pide?',o:['Nada más','Expediente médico completo y actualizado, IEP y constancia de terapias','Una carta de un vecino','Una foto del niño'],c:1,why:'La evidencia debe ser completa y reciente.'},
+{k:'A',m:7,q:'Una carta dice solo “es muy buena persona”. ¿Qué hace?',o:['La incluye así','Pide una carta concreta que explique si puede cuidar a los niños y por qué','La descarta sin avisar','La reescribe usted'],c:1,why:'Las cartas genéricas no tienen peso; usted no redacta por el testigo.'},
+{k:'A',m:4,q:'Un cliente aceptó salida voluntaria y pregunta si debe ir a su próxima corte.',o:['“Ya no es necesario.”','“Sí; si no se presenta, el juez puede ordenar su deportación.”','“Como prefiera.”','“Solo si quiere.”'],c:1,why:'Debe presentarse; ya ocurrió una deportación por este error.'},
+{k:'A',m:8,q:'La IA le da una estadística útil para el hardship. ¿Qué hace?',o:['La usa tal cual','Verifica la fuente original antes de proponerla al abogado','La inventa más precisa','La pone en la forma'],c:1,why:'Todo dato de IA se verifica.'},
+{k:'A',m:6,q:'El registro escolar muestra muchas faltas en un caso de autismo. ¿Qué propone?',o:['No mencionarlo','Una pregunta narrativa en el directo para que la madre explique las faltas','Pedirle que niegue las faltas','Retirar el registro'],c:1,why:'Se adelanta al ataque de ICE con la explicación respaldada por el médico.'}];
+
+const GLOSS=[
+['NTA','Notice to Appear: notificación que inicia el proceso de un cliente en libertad.',1],['Master Hearing','Audiencia de procedimiento. No se decide el caso.',1],['Individual Hearing','Audiencia de fondo en la que el juez decide.',1],['Motion','Petición formal al juez.',2],['Motion to Terminate','Pide que el juez cierre el caso.',2],['Change of Venue','Mueve el caso a otra corte.',2],['Webex motion','Permite comparecer por videollamada.',2],['Bond Hearing','Audiencia de fianza para detenidos.',2],['Scheduling Order','Orden con el plazo del relief y el de la evidencia.',2],['Relief','Alivio: la aplicación con la que se defiende al cliente.',3],['42B','Cancelación de deportación: 10 años, hardship de familiar calificado y buen carácter moral.',3],['Hardship','Perjuicio grave que la deportación causaría al familiar calificado.',3],['Familiar calificado','Hijo, cónyuge o padre ciudadano o residente.',3],['Buen carácter moral','Requisito del 42B; se prueba con empleo, impuestos e historial.',3],['VAWA Cancellation','Variante del 42B para víctimas de abuso del cónyuge: 3 años.',4],['Asilo','Protección por miedo extremo de regresar.',4],['CAT','Protección para quien no califica para asilo por delitos graves.',4],['Salida voluntaria','Salida concedida por el juez en lugar de una deportación.',4],['Ajuste de estatus','Obtener la residencia desde Estados Unidos.',4],['Lozada','Queja contra un abogado anterior por mala representación.',4],['Legal advice','Consejo legal; solo lo da el abogado.',5],['Intake','Entrevista inicial con toda la información del cliente.',5],['EOIR-28','Formulario con que el abogado se registra ante la corte.',5],['USCIS','Agencia que resuelve peticiones fuera de corte.',4],['ICE','Autoridad migratoria; su abogado actúa como fiscal.',2],['Interrogatorio directo','Preguntas de nuestro abogado para contar la historia.',6],['Contrainterrogatorio','Preguntas de ICE para desacreditar al cliente.',6],['Redirect','Segundo interrogatorio de nuestro abogado para reparar el daño.',6],['IEP','Plan educativo individualizado de un estudiante con discapacidad.',7],['Foster care','Sistema de cuidado temporal de menores.',7],['Addendum','Hoja anexa que explica a detalle una respuesta de la forma.',8],['Aplicación enmendada','Forma corregida que se presenta antes de la audiencia.',8]];
+
+const shuf=(n,seed)=>{let s=seed*7919+13;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+EXAM.forEach((q,i)=>{const p=shuf(q.o.length,i+3);q.o=p.map(j=>q.o[j]);q.c=p.indexOf(q.c)});
+Object.values(ACT).forEach((a,k)=>{if(a.t!=='mc')return;a.items.forEach((it,i)=>{const p=shuf(it.o.length,k*10+i+5);it.o=p.map(j=>it.o[j]);if(it.f)it.f=p.map(j=>it.f[j]);it.c=p.indexOf(it.c)})});
+const UNITS=['act0','r1','m1','r2','m2','r3','m3','r4','m4','r5','m5','r6','m6','r7','m7','r8','m8','c1','c2','c3','exam'];
+const tmp={};
+const cor=(a,it)=>a.t==='tf'?(it.a?0:1):it.c;
+const init=a=>{const n=a.items.length;if(a.t==='order'){const p=[...Array(n).keys()];const s=[3,0,5,1,4,2,6,7];return s.filter(x=>x<n)}if(a.t==='multi')return Array(n).fill(false);if(a.t==='match')return Array(n).fill('');return Array(n).fill(null)};
+const grade=(a,ans)=>{const per=a.items.map((it,i)=>a.t==='order'?ans[i]===i:a.t==='multi'?ans[i]===it.ok:a.t==='match'?String(ans[i])===String(it.c):ans[i]===cor(a,it));return{per,score:per.filter(Boolean).length,total:per.length}};
+const full=(a,ans)=>a.t==='order'||a.t==='multi'||ans.every(v=>v!==null&&v!=='');
+
+function R(id){
+  const el=document.querySelector('[data-act="'+id+'"]');if(!el)return;
+  const a=ACT[id],s=st.act[id],ck=!!(s&&s.checked);
+  if(!tmp[id])tmp[id]=s&&s.ans?s.ans.slice():init(a);
+  const ans=tmp[id],g=ck?grade(a,ans):null;
+  let h='<div class="head"><b>'+a.title+'</b>'+(ck?'<span class="score">'+g.score+' de '+g.total+'</span>':'')+'</div><p class="ins">'+a.ins+'</p>';
+  if(a.t==='tf'||a.t==='mc'){
+    a.items.forEach((it,i)=>{
+      const op=a.t==='tf'?['Verdadero','Falso']:it.o;
+      h+='<fieldset class="q"><legend>'+(a.items.length>1?(i+1)+'. ':'')+it.q+'</legend>';
+      op.forEach((o,j)=>{let c='';if(ck){if(j===cor(a,it))c=' right';else if(ans[i]===j)c=' wrong'}
+        h+='<label class="opt'+c+'"><input type="radio" name="'+id+'_'+i+'" data-id="'+id+'" data-i="'+i+'" value="'+j+'"'+(ans[i]===j?' checked':'')+(ck?' disabled':'')+'><span>'+o+'</span></label>'});
+      if(ck){const f=it.f&&it.f[ans[i]]?it.f[ans[i]]+' ':'';h+='<div class="fb '+(g.per[i]?'good':'bad')+'"><b>'+(g.per[i]?'Correcto. ':'Revise. ')+'</b>'+f+it.why+'</div>'}
+      h+='</fieldset>'});
+  }else if(a.t==='order'){
+    ans.forEach((ix,k)=>{const c=ck?(ix===k?' right':' wrong'):'';h+='<div class="ord'+c+'"><span class="n">'+(k+1)+'</span><span>'+a.items[ix]+'</span>'+(ck?'':'<button data-op="up" data-id="'+id+'" data-k="'+k+'" aria-label="Subir">↑</button><button data-op="down" data-id="'+id+'" data-k="'+k+'" aria-label="Bajar">↓</button>')+'</div>'});
+    if(ck)h+='<div class="fb '+(g.score===g.total?'good':'bad')+'"><b>'+(g.score===g.total?'Correcto. ':'Orden correcto: ')+'</b>'+(g.score===g.total?'':a.items.join(' → ')+'. ')+a.why+'</div>';
+  }else if(a.t==='match'){
+    a.items.forEach((it,i)=>{const c=ck?(g.per[i]?' right':' wrong'):'';
+      h+='<div class="row'+c+'"><span>'+it.t+'</span><select data-id="'+id+'" data-i="'+i+'" aria-label="Respuesta para '+it.t.replace(/"/g,'')+'"'+(ck?' disabled':'')+'><option value="">Elija…</option>'+a.opts.map((o,j)=>'<option value="'+j+'"'+(String(ans[i])===String(j)?' selected':'')+'>'+o+'</option>').join('')+'</select></div>';
+      if(ck)h+='<div class="fb '+(g.per[i]?'good':'bad')+'">'+(g.per[i]?'<b>Correcto.</b> ':'<b>Respuesta: '+a.opts[it.c]+'.</b> ')+it.why+'</div>'});
+  }else if(a.t==='multi'){
+    a.items.forEach((it,i)=>{let c='';if(ck)c=g.per[i]?' right':' wrong';
+      h+='<label class="opt'+c+'"><input type="checkbox" data-id="'+id+'" data-i="'+i+'"'+(ans[i]?' checked':'')+(ck?' disabled':'')+'><span>'+it.t+'</span></label>';
+      if(ck)h+='<div class="fb '+(g.per[i]?'good':'bad')+'"><b>'+(it.ok?'Sí es un problema. ':'No es un problema. ')+'</b>'+it.why+'</div>'});
+  }
+  h+='<div class="msg" hidden>Responda todas las preguntas antes de comprobar.</div><div class="btns">'+(ck?'<button class="b2" data-op="reset" data-id="'+id+'">Reiniciar actividad</button>':'<button class="b1" data-op="check" data-id="'+id+'">Comprobar</button>')+'</div>';
+  if(ck&&g.score===g.total)h+='<p class="score" style="color:var(--ej)">Logro obtenido: dominio completo de esta actividad.</p>';
+  el.innerHTML=h;
+}
+
+function RX(){
+  const el=$('#exam'),s=st.act.exam,ck=!!(s&&s.checked);
+  if(!tmp.exam)tmp.exam=s&&s.ans?s.ans.slice():Array(EXAM.length).fill(null);
+  const ans=tmp.exam,lab={F:'Fundamentos',C:'Comprensión',A:'Aplicación'};
+  let h='',per=[];
+  if(ck){per=EXAM.map((q,i)=>ans[i]===q.c);const sc=per.filter(Boolean).length*5,pass=st.pass||85,ok=sc>=pass;
+    const cat=k=>{const ix=EXAM.map((q,i)=>q.k===k?i:-1).filter(i=>i>=0);return Math.round(ix.filter(i=>per[i]).length/ix.length*100)};
+    const weak=[...new Set(EXAM.filter((q,i)=>!per[i]).map(q=>q.m))].sort((a,b)=>a-b);
+    h+='<div class="result '+(ok?'pass':'fail')+'"><div class="big">'+sc+' %</div><p><b>'+(ok?'Aprobado':'No aprobado')+'</b> · mínimo requerido: '+pass+' %</p>'+
+    ['F','C','A'].map(k=>'<div class="cat"><span>'+lab[k]+'</span><span class="tk"><i style="width:'+cat(k)+'%"></i></span><span>'+cat(k)+' %</span></div>').join('')+
+    '<p style="margin-top:12px"><b>Recomendaciones de reforzamiento:</b> '+(weak.length?'repase '+weak.map(m=>'<a href="#m'+m+'">Módulo '+m+'</a>').join(', ')+'.':'ninguna; domina todos los módulos. Use la sección de consulta rápida en su trabajo diario.')+'</p></div>';
+  }
+  EXAM.forEach((q,i)=>{h+='<fieldset class="q"><legend><span class="qcat">'+lab[q.k]+'</span>'+(i+1)+'. '+q.q+'</legend>';
+    q.o.forEach((o,j)=>{let c='';if(ck){if(j===q.c)c=' right';else if(ans[i]===j)c=' wrong'}
+      h+='<label class="opt'+c+'"><input type="radio" name="ex_'+i+'" data-ex="'+i+'" value="'+j+'"'+(ans[i]===j?' checked':'')+(ck?' disabled':'')+'><span>'+o+'</span></label>'});
+    if(ck)h+='<div class="fb '+(per[i]?'good':'bad')+'"><b>'+(per[i]?'Correcto. ':'Respuesta correcta: '+q.o[q.c]+'. ')+'</b>'+q.why+' (Módulo '+q.m+')</div>';
+    h+='</fieldset>'});
+  h+='<div class="msg" hidden>Responda las 20 preguntas antes de calificar.</div><div class="btns">'+(ck?'<button class="b2" data-op="xreset">Reiniciar evaluación</button>':'<button class="b1" data-op="xcheck" style="background:var(--pri)">Calificar</button>')+'</div>';
+  el.innerHTML=h;
+}
+
+function RG(f){
+  const q=(f||'').trim().toLowerCase();
+  $('#gloss').innerHTML=GLOSS.map(([t,d,m],i)=>'<button class="fc" data-op="flip" data-g="'+i+'"'+(q&&!(t+' '+d).toLowerCase().includes(q)?' hidden':'')+'><b>'+t+'</b><small>Toque para ver la definición · Módulo '+m+'</small></button>').join('');
+}
+
+const levels=[['Nivel 1 · Fundamentos',['m1','m2']],['Nivel 2 · Alivios y operación',['m3','m4','m5']],['Nivel 3 · La audiencia final',['m6','m7','m8']]];
+const perfect=id=>{const s=st.act[id];if(!s||!s.checked)return false;const g=grade(ACT[id],s.ans);return g.score===g.total};
+const modDone=m=>!!(st.done['r'+m.slice(1)]&&st.act[m]&&st.act[m].checked);
+function upd(){
+  const n=UNITS.filter(u=>u.startsWith('r')?st.done[u]:st.act[u]&&st.act[u].checked).length,p=Math.round(n/UNITS.length*100);
+  $('#pbar').style.width=p+'%';$('#ptxt').textContent=p+' %';
+  $$('[data-ck]').forEach(e=>{const k=e.dataset.ck;let d=false;if(k==='casos')d=['c1','c2','c3'].every(c=>st.act[c]&&st.act[c].checked);else if(k==='act0'||k==='exam')d=!!(st.act[k]&&st.act[k].checked);else d=modDone(k);e.textContent=d?'✓':''});
+  $$('[data-op="done"]').forEach(b=>{const on=!!st.done[b.dataset.k];b.classList.toggle('on',on);b.textContent=on?'Módulo estudiado ✓':'Marcar módulo como estudiado'});
+  const stop=(href,small,b,d,cls)=>'<a class="stop'+(d?' done':'')+(cls?' '+cls:'')+'" href="'+href+'"><small>'+small+'</small><b>'+b+'</b><span class="st">'+(d?'Completado':'Pendiente')+'</span></a>';
+  const names={m1:'El proceso en corte',m2:'Master y plazos',m3:'Alivios y 42B',m4:'Otros alivios',m5:'Cliente y flujo',m6:'Preparar la Individual',m7:'Hardship y evidencia',m8:'Forma, paquete e IA'};
+  let r='<div class="route">'+stop('#portada','Punto de partida','Introducción',true)+stop('#activacion','Actividad','¿Qué sabe usted?',!!(st.act.act0&&st.act.act0.checked))+'</div>';
+  levels.forEach(([l,ms])=>{r+='<p class="lvl">'+l+'</p><div class="route">'+ms.map(m=>stop('#'+m,'Módulo '+m.slice(1)+' + reto',names[m],modDone(m))).join('')+stop('#'+ms[ms.length-1],'Punto de control','Nivel completo',ms.every(modDone),'chk')+'</div>'});
+  r+='<p class="lvl">Cierre</p><div class="route">'+stop('#casos','Misiones','3 casos prácticos',['c1','c2','c3'].every(c=>st.act[c]&&st.act[c].checked))+stop('#evaluacion','Evaluación final','20 preguntas',!!(st.act.exam&&st.act.exam.checked),'fin')+stop('#consulta','Herramienta','Consulta rápida',false)+'</div>';
+  $('#routeBox').innerHTML=r;
+  const xs=st.act.exam&&st.act.exam.checked?EXAM.filter((q,i)=>st.act.exam.ans[i]===q.c).length*5:0;
+  const bs=[['Diagnóstico realizado',!!(st.act.act0&&st.act.act0.checked)]].concat(['m1','m2','m3','m4','m5','m6','m7','m8'].map(m=>['Dominio del Módulo '+m.slice(1),perfect(m)]),levels.map(([l,ms])=>[l.split(' · ')[0]+' completo',ms.every(modDone)]),[['Tres misiones resueltas',['c1','c2','c3'].every(perfect)],['Evaluación aprobada',xs>=(st.pass||85)]]);
+  $('#logros').innerHTML=bs.map(([t,on])=>'<span class="badge'+(on?' on':'')+'">'+(on?'★ ':'☆ ')+t+'</span>').join('');
+}
+
+function openTo(id){const t=document.getElementById(id);if(!t)return;let p=t;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement}if(t.tagName==='DETAILS')t.open=true;document.body.classList.remove('nav');t.scrollIntoView({block:'start'})}
+
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.ex!==undefined){tmp.exam[+t.dataset.ex]=+t.value;return}
+  const id=t.dataset.id;if(!id||!ACT[id])return;const i=+t.dataset.i,a=ACT[id];
+  if(a.t==='multi')tmp[id][i]=t.checked;else if(a.t==='match')tmp[id][i]=t.value;else tmp[id][i]=+t.value});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!b)return;const op=b.dataset.op,id=b.dataset.id;
+  if(op==='menu'){document.body.classList.toggle('nav');return}
+  if(op==='up'||op==='down'){const k=+b.dataset.k,a=tmp[id],j=op==='up'?k-1:k+1;if(j<0||j>=a.length)return;[a[k],a[j]]=[a[j],a[k]];R(id);return}
+  if(op==='check'){if(!full(ACT[id],tmp[id])){b.closest('.activity').querySelector('.msg').hidden=false;return}st.act[id]={ans:tmp[id].slice(),checked:true};save();R(id);return}
+  if(op==='reset'){delete st.act[id];tmp[id]=null;save();R(id);return}
+  if(op==='xcheck'){if(tmp.exam.some(v=>v===null)){$('#exam .msg').hidden=false;return}st.act.exam={ans:tmp.exam.slice(),checked:true};save();RX();$('#exam').scrollIntoView({block:'start'});return}
+  if(op==='xreset'){delete st.act.exam;tmp.exam=null;save();RX();return}
+  if(op==='done'){const k=b.dataset.k;st.done[k]=!st.done[k];save();return}
+  if(op==='flip'){const g=GLOSS[+b.dataset.g];const on=b.classList.toggle('flip');b.innerHTML=on?'<b>'+g[0]+'</b><span>'+g[1]+'</span><small>Módulo '+g[2]+'</small>':'<b>'+g[0]+'</b><small>Toque para ver la definición · Módulo '+g[2]+'</small>';return}
+  if(op==='resetall'){const c=b.dataset.c==='1';if(!c){b.dataset.c='1';b.textContent='Confirme: toque otra vez para borrar';setTimeout(()=>{b.dataset.c='';b.textContent='Reiniciar todo mi progreso'},4000);return}st={done:{},act:{},pass:st.pass};for(const k in tmp)tmp[k]=null;save();Object.keys(ACT).forEach(R);RX();b.dataset.c='';b.textContent='Reiniciar todo mi progreso';return}
+  if(op==='print'){$$('details').forEach(d=>d.open=true);try{window.print()}catch(err){}const n=$('#pnote');if(n){n.hidden=false}return}
+  if(op==='go'){openTo(b.dataset.t);$('#res').style.display='none';$('#q').value='';RG('');return}
+});
+
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim();RG(q);const box=$('#res');if(q.length<2){box.style.display='none';return}
+  const nq=norm(q),hits=[];
+  $$('[data-s]').forEach(s=>{const tx=s.textContent.replace(/\s+/g,' '),n=norm(tx),ix=n.indexOf(nq);if(ix>=0){const a=Math.max(0,ix-50);hits.push({id:s.id,title:s.dataset.s,snip:(a?'…':'')+tx.slice(a,ix+70)+'…'})}});
+  box.innerHTML=hits.length?hits.slice(0,8).map(h=>{const d=document.createElement('small');d.textContent=h.snip;return'<button data-op="go" data-t="'+h.id+'">'+h.title+d.outerHTML+'</button>'}).join(''):'<p style="padding:10px 12px;margin:0">Sin resultados. Revise el glosario en Consulta rápida.</p>';box.style.display='block'});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('#res').style.display='none'});
+
+$('#pass').value=st.pass||85;
+$('#pass').addEventListener('change',e=>{let v=+e.target.value;if(!(v>=50&&v<=100))v=85;e.target.value=v;st.pass=v;save();RX()});
+
+$$('#side a').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);e.preventDefault();openTo(id);try{history.replaceState(null,'','#'+id)}catch(err){location.hash=id}}));
+window.addEventListener('hashchange',()=>openTo(location.hash.slice(1)));
+window.addEventListener('beforeprint',()=>$$('details').forEach(d=>d.open=true));
+
+Object.keys(ACT).forEach(R);RX();RG('');upd();
+if(location.hash.length>1)openTo(location.hash.slice(1));
+const pn=document.createElement('p');pn.id='pnote';pn.hidden=true;pn.style.cssText='position:fixed;bottom:16px;right:16px;z-index:50;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;max-width:320px;font-size:15px';pn.textContent='Todos los módulos están abiertos. Si no se abrió la ventana de impresión, use Ctrl+P (Cmd+P en Mac).';document.body.appendChild(pn);pn.addEventListener('click',()=>pn.hidden=true);
+}
+</script>
+
+<style>
+@media print{.top,#side,.btns,.donebtn,.cfg,#pnote{display:none!important}.wrap{display:block}main{max-width:none;padding:0}details.mod>summary{padding:12px 0}.card,.activity,.case,table{break-inside:avoid}body{font-size:12pt;background:#fff;color:#000}section{border:0}.fc small{display:none}}
+</style>
+</body>
+</html>
